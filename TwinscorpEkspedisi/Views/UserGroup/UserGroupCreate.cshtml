@@ -1,0 +1,372 @@
+@model TwinscorpEkspedisi.Models.UsersGroupModels
+
+@using TwinscorpEkspedisi.Repository;
+@using TwinscorpEkspedisi.Data;
+@using TwinscorpEkspedisi.Models;
+
+@{
+    ViewBag.Title = "User Group Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section styles{
+    <link href="~/Assets/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css" />
+}
+
+<div id="wrapper">
+    <!-- Start right Content here -->
+    <div class="content-page">
+        <!-- Start content -->
+        <div class="content">
+            <div class="container">
+                <!-- Page-Title -->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="page-header-title">
+                            <h4 class="pull-left page-title">@ViewBag.Title</h4>
+                            <ol class="breadcrumb pull-right">
+                                <li><a href="#">Twinscorp Ekspedisi</a></li>
+                                <li class="active">@ViewBag.Title</li>
+                            </ol>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form class="">
+                                        <div class="form-group">
+                                            <label>Ref. User Group</label>
+                                            <select class="form-control select2" name="UserGroupList" id="UserGroupList">
+                                                <option></option>
+                                                @foreach (var item in ViewBag.UserGroupList)
+                                                {
+                                                    <option value="@item.UserGroupId">@item.UserGroupName</option>
+                                                }
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>User Group Name</label>
+                                            @Html.TextBoxFor(m => m.UserGroupName, null, new { @class = "form-control", @onkeyup = "removeTag(this)" })
+                                        </div>
+
+
+                                        @{
+                                            IUserGroupRepository service = new UserGroupRepository();
+                                            List<MenuModels> menuParent = new List<MenuModels>();
+                                            List<MenuModels> menuChild = new List<MenuModels>();
+                                            menuParent = service.GetMenuAll().Where(x => x.ParentMenuId == "").ToList();
+                                            menuChild = service.GetMenuAll().Where(x => x.ParentMenuId != "").ToList();
+                                        }
+
+                                        <div class="form-group">
+                                            <label>Menu Access</label>
+                                            @foreach (var obj in menuParent)
+                                            {
+                                                var menuChild1 = menuChild.Where(x => x.ParentMenuId == obj.MenuId).ToList();
+                                                <div class="form-group">
+                                                    <label class="control-label">
+                                                        @Html.CheckBox(obj.MenuId, new { onchange = "OnChangeMenuParent(this,'" + obj.MenuId.ToString() + "')", @class = "accordion" })
+                                                        <a href="#" class="accordion" style="color: #3716de">@obj.MenuName</a>
+                                                    </label>
+                                                    <div class="panel1" style="display: none">
+                                                        @if (menuChild1.Count > 0)
+                                                        {
+                                                            foreach (var obj1 in menuChild1)
+                                                            {
+                                                                <div class="form-group">
+                                                                    @Html.CheckBox(obj1.MenuId, new { onchange = "OnChangeMenu(this,'" + obj1.MenuId.ToString() + "')" })
+                                                                    <label class="control-label">
+                                                                        @obj1.MenuName
+                                                                    </label>
+                                                                </div>
+                                                            }
+                                                        }
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form action="">
+                                        <div class="form-group">
+                                            <div class="form-group">
+                                                <label>User Group Description</label>
+                                                @Html.TextBoxFor(m => m.UserGroupDesc, new { @class = "form-control", @onkeyup = "removeTag(this)" })
+                                            </div>
+                                            <div class="form-group">
+                                                <label> </label>
+                                                <div>
+                                                    @Html.CheckBoxFor(m => m.IsActive, new { style = "width: 17px; height: 17px;" })
+                                                    <label>Is Active</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form action="">
+                                        <div class="form-group">
+                                            <div class="text-right">
+
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form action="">
+                                        <div class="form-group">
+                                            <div class="text-right">
+                                                <button id="submitButton" type="submit" class="btn btn-primary waves-effect waves-light" onclick="">
+                                                    <i class="fa fa-save"></i>&nbsp; Submit
+                                                </button>
+                                                <a href="@Url.Action("UserGroup", "UserGroup")" class="btn btn-dark waves-effect m-l-5"><i class="fa fa-mail-reply "></i>&nbsp; Back</a>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+
+    <script src="~/Assets/select2/dist/js/select2.full.min.js"></script>
+    <script src="~/Assets/select2/dist/js/select2.min.js"></script>
+
+    <!-- Sweet-Alert  -->
+    <script src="~/Assets/plugins/bootstrap-sweetalert/sweet-alert.min.js"></script>
+    <script src="~/Assets/pages/sweet-alert.init.js"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $(".select2").select2({
+                placeholder: "Please Select",
+                width: '100%'
+            });
+
+            $("#UserGroupList").on("change", function () {
+                OnChangeUserGroupList();
+            });
+
+            $.post('@Url.Action("MenuAccess", "UserGroup")',
+                function (data) {
+                    if (data.successget == true) {
+                        ArrayMenuParent = data.menuParent;
+                        ArrayMenuChild = data.menuChild;
+                    }
+                }, 'json');
+        });
+
+        function OnChangeUserGroupList() {
+            var UserGroupId = $("#UserGroupList").val();
+
+            $.post('@Url.Action("OnchangeUserGroup","UserGroup")?UserGroupId=' + UserGroupId,
+                function (data) {
+                    if (data.successget == true) {
+                        var user = data.User[0];
+
+                        $("#UserGroupName").val(user.UserGroupName);
+                        $("#UserGroupDesc").val(user.UserGroupDesc);
+                    }
+                }, 'json');
+
+            $.post('@Url.Action("GetUserAccess","UserGroup")?UserGroupId=' + UserGroupId,
+                function (data) {
+                    if (data.successget == true) {
+                        if (data.userAccess != null) {
+                            for (var i = 0; i < data.userAccess.length; i++) {
+                                var MenuId = data.userAccess[i].MenuId;
+                                $("#" + MenuId + "").prop("checked", true);
+                                ArrayMenuAccess.push(MenuId.toString());
+                            }
+                        }
+                    } else {
+                    }
+                }, 'json');
+
+        }
+
+
+        var ArrayMenuAccess = [];
+        var ArrayMenuParent = [];
+        var ArrayMenuChild = [];
+
+        var acc = document.getElementsByClassName("accordion");
+        var k;
+
+        for (k = 0; k < acc.length; k++) {
+            acc[k].addEventListener("click", function () {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                if (panel.style.display === "block") {
+                    panel.style.display = "none";
+                } else {
+                    panel.style.display = "block";
+                }
+            });
+        }
+
+        function OnChangeMenuParent(element, MenuId) {
+            var panel1 = $(element).closest('.form-group').find('.panel1');
+
+            if (element.checked) {
+                panel1.show();
+                $("#" + MenuId + "").prop("checked", true);
+                $("#" + MenuId + "").val(true);
+                ArrayMenuAccess.push(MenuId.toString());
+
+                for (var o = 0; o < ArrayMenuChild.length; o++) {
+                    if (ArrayMenuChild[o].ParentMenuId == MenuId) {
+                        var MenuIdCh = ArrayMenuChild[o].MenuId;
+                        ArrayMenuAccess.push(MenuIdCh.toString());
+
+                        $("#" + MenuIdCh + "").prop("checked", true);
+                        $("#" + MenuIdCh + "").val(true);
+                    }
+                }
+
+            } else {
+                panel1.hide();
+                $("#" + MenuId + "").prop("checked", false);
+                $("#" + MenuId + "").val(false);
+
+                if (ArrayMenuAccess.length > 0) {
+                    for (var i = 0; i < ArrayMenuAccess.length; i++) {
+                        if (ArrayMenuAccess[i] == MenuId) {
+                            ArrayMenuAccess.splice(i, 1);
+                        }
+                    }
+                }
+
+                for (var o = 0; o < ArrayMenuChild.length; o++) {
+                    if (ArrayMenuChild[o].ParentMenuId == MenuId) {
+                        var MenuIdCh = ArrayMenuChild[o].MenuId;
+
+                        if (ArrayMenuAccess.length > 0) {
+                            for (var i = 0; i < ArrayMenuAccess.length; i++) {
+                                if (ArrayMenuAccess[i] == MenuIdCh) {
+                                    ArrayMenuAccess.splice(i, 1);
+                                }
+                            }
+                        }
+                        $("#" + MenuIdCh + "").prop("checked", false);
+                        $("#" + MenuIdCh + "").val(false);
+                    }
+                }
+                panel1.find('input[type="checkbox"]').prop('checked', false);
+            }
+        }
+
+        function OnChangeMenu(element, MenuId) {
+            if (element.checked) {
+                $("#" + MenuId + "").prop("checked", true);
+                $("#" + MenuId + "").val(true);
+                ArrayMenuAccess.push(MenuId.toString());
+
+                for (var o = 0; o < ArrayMenuChild.length; o++) {
+                    if (ArrayMenuChild[o].MenuId == MenuId) {
+                        var MenuIdParent = ArrayMenuChild[o].ParentMenuId;
+                        if (!$("#" + MenuIdParent + "").prop("checked")) {
+                            ArrayMenuAccess.push(MenuIdParent.toString());
+
+                            $("#" + MenuIdParent + "").prop("checked", true);
+                            $("#" + MenuIdParent + "").val(true);
+                        }
+                    }
+                }
+
+            } else {
+
+                $("#" + MenuId + "").prop("checked", false);
+                $("#" + MenuId + "").val(false);
+
+                if (ArrayMenuAccess.length > 0) {
+                    for (var i = 0; i < ArrayMenuAccess.length; i++) {
+                        if (ArrayMenuAccess[i] == MenuId) {
+                            ArrayMenuAccess.splice(i, 1);
+                        }
+                    }
+                }
+            }
+        }
+
+        function removeTag(input) {
+            var tag = /['<>{}*|&;.-/"]/gi;;
+            input.value = input.value.replace(tag, "");
+        }
+
+        $('#submitButton').click(function (e) {
+            e.preventDefault();
+
+            if ($("#IsActive").prop("checked")) {
+                $("#IsActive").val(true);
+            } else {
+                $("#IsActive").val(false);
+            }
+
+            var MenuAccess = [];
+            MenuAccess = ArrayMenuAccess;
+
+            if ($("#UserGroupName").val() === "") {
+                swal("Warning", "Please fill in Category Name Field !", "warning");
+            }
+            else if ($("#UserGroupDesc").val() === "") {
+                swal("Warning", "Please fill in User Group Description Field !", "warning");
+            }
+            else {
+                var UserGroupName = $("#UserGroupName").val();
+                var UserGroupDesc = $("#UserGroupDesc").val();
+                var IsActive = $("#IsActive").val();
+
+            var param = {
+                "UserGroupName": UserGroupName,
+                "UserGroupDesc": UserGroupDesc,
+                "IsActive": IsActive,
+                "ArrayMenus": MenuAccess.toString()
+            };
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("CreateUserGroup","UserGroup")',
+                data: param,
+                dataType: 'json',
+                success: function (data) {
+                    if (data.successinsert) {
+                        swal("Good job!", "Your data has been successfully updated.", "success");
+                        setTimeout(function () {
+                            window.location.href = '@Url.Action("UserGroup", "UserGroup")';
+                        }, 3000);
+
+                    } else {
+                        swal("Error", data.Remark, "error");
+                    }
+                },
+                error: function (error) {
+                    swal("Error", "An error occurred while saving the data.", "error");
+                }
+              });
+            }
+        });
+
+    </script>
+
+}
+

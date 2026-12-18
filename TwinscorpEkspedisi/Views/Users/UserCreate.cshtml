@@ -1,0 +1,462 @@
+@model TwinscorpEkspedisi.Models.UsersModels
+
+@{
+    ViewBag.Title = "Add User";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section styles{
+    <link href="~/Assets/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Assets/plugins/jquery-ui/jquery-ui.min.css" rel="stylesheet" type="text/css" />
+
+
+}
+
+<div id="wrapper">
+    <div class="content-page">
+        <div class="content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="page-header-title">
+                            <h4 class="pull-left page-title">@ViewBag.Title</h4>
+                            <ol class="breadcrumb pull-right">
+                                <li><a href="#">Twinscorp Ekspedisi</a></li>
+                                <li class="active">@ViewBag.Title</li>
+                            </ol>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form class="">
+                                        <div class="form-group">
+                                            <label>Company</label>
+                                            <select class="form-control select2" name="Company" id="Company">
+                                                <option></option>
+                                                @foreach (var item in ViewBag.CompanyList)
+                                                {
+                                                    <option value="@item.Company_Id">@item.Company_Name</option>
+                                                }
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>User Group</label>
+                                            <select class="form-control select2" name="UserGroup" id="UserGroup">
+                                                <option></option>
+                                                @foreach (var item in ViewBag.UserGroupList)
+                                                {
+                                                    <option value="@item.UserGroupId">@item.UserGroupName</option>
+                                                }
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Full Name</label>
+                                            @Html.TextBoxFor(m => m.FullName, null, new { @class = "form-control" })
+                                        </div>
+                                        <div class="form-group">
+                                            <label>No. Telephone</label>
+                                            @Html.TextBoxFor(m => m.Telephone, null, new { @class = "form-control", @onkeyup= "onlyNumber(this)" })
+
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Email</label>
+                                            @Html.TextBoxFor(m => m.Email, null, new { @class = "form-control", @pattern = ".+@twinscorp\\.com", @title = "Please provide only Twinscorp email address" })
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label>Username</label>
+                                            @Html.TextBoxFor(m => m.UserName, null, new { @class = "form-control", @onkeyup = "removeTag(this)" })
+
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Password</label>
+                                            @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form action="">
+                                        <div class="form-group">
+                                            <div class="form-group">
+                                                <label>Manager Name</label>
+                                                @Html.TextBoxFor(m => m.ManagerName, null, new { @class = "form-control" })
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Email Manager</label>
+                                                @Html.TextBoxFor(m => m.EmailManager, null, new { @class = "form-control" })
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Division</label>
+                                                @Html.TextBoxFor(m => m.Division, null, new { @class = "form-control" })
+                                            </div>
+                                            <div class="form-group">
+                                                <label> </label>
+                                                <div>
+                                                    @Html.CheckBoxFor(m => m.IsActive, new { style = "width: 17px; height: 17px;" })
+                                                    <label>Is Active</label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label> </label>
+                                                <div>
+                                                    @Html.CheckBoxFor(m => m.IsLDAP, new { style = "width: 17px; height: 17px;", onchange = "OnChangeLDAP(this)" })
+                                                    <label>Is LDAP</label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group" style="padding-top: 30px">
+                                                <label> </label>
+                                                <img src="~/Assets/images/users/user-512.png" style="width:100px;height:118px;" alt="Photo" id="photoImage" />
+                                                @Html.HiddenFor(x => x.photo)
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form class="">
+                                        <div class="text-left">
+                                            <button id="buttonLDAP" type="submit" class="btn btn-success waves-effect waves-light" onclick="">
+                                                <i class="fa fa-chain"></i>&nbsp; Check LDAP
+                                            </button>
+                                            @Html.LabelFor(m => m.Remark, new { id = "Remark" })
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form class="">
+                                        <div class="text-right">
+                                            <button id="submitButton" type="submit" class="btn btn-primary waves-effect waves-light" onclick="">
+                                                <i class="fa fa-save"></i>&nbsp; Submit
+                                            </button>
+                                            <a href="@Url.Action("Users", "Users")" class="btn btn-dark waves-effect m-l-5"><i class="fa fa-mail-reply "></i>&nbsp; Back</a>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+
+    <!-- Select2  -->
+    <script src="~/Assets/select2/dist/js/select2.full.min.js"></script>
+    <script src="~/Assets/select2/dist/js/select2.min.js"></script>
+
+    <script src="~/Assets/plugins/jquery-ui/jquery-ui.min.js"></script>
+
+    <!-- Sweet-Alert  -->
+    <script src="~/Assets/plugins/bootstrap-sweetalert/sweet-alert.min.js"></script>
+    <script src="~/Assets/pages/sweet-alert.init.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $(".select2").select2({
+                placeholder: "Please Select",
+                width: '100%'
+            });
+
+            //document.getElementById("Telephone").readOnly = true;
+            //$("#Telephone").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+            //document.getElementById("Email").readOnly = true;
+            //$("#Email").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+            //document.getElementById("ManagerName").readOnly = true;
+            //$("#ManagerName").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+            document.getElementById("EmailManager").readOnly = true;
+            $("#EmailManager").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+            //document.getElementById("Division").readOnly = true;
+            //$("#Division").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+
+            $("#buttonLDAP").hide();
+            $("#Remark").hide();
+
+            //$("#FullName").on("change", function () {
+            //    OnChangeFullName();
+            //});
+
+            @*$("#ManagerName").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '@Url.Action("Users","Users")',
+                        type: "POST",
+                        dataType: "json",
+                        data: { Prefix: request.term },
+                        success: function (data) {
+                            if (!data.length) {
+                                var result = [
+                                    {
+                                        label: 'No matches found',
+                                        value: response.term
+                                    }
+                                ];
+                                response(result);
+                            }
+                            else {
+
+                                response($.map(data, function (item) {
+                                    var data = { "Name": item.FullName, "Email": item.Email }
+                                    EmailManager[item.No] = data;
+                                    return { label: item.FullName, value: item.FullName, idx: item.No };
+                                }))
+                            }
+                        }
+                    })
+                },
+                select: function (event, ui) {
+                    $("#EmailManager").val(EmailManager[ui.item.idx].Email);
+                },
+                messages: {
+                    noResults: "", results: ""
+                }
+
+            });*@
+            const EmailManager = {};
+
+             $("#ManagerName").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: '@Url.Action("Users","Users")',
+                type: "POST",
+                dataType: "json",
+                data: { Prefix: request.term },
+                success: function (data) {
+                    if (!data.length) {
+                        let result = [
+                            {
+                                label: 'No matches found',
+                                value: request.term
+                            }
+                        ];
+                        response(result);
+                    } else {
+                        response($.map(data, function (item) {
+                            let data = { "Name": item.FullName, "Email": item.Email };
+                            EmailManager[item.No] = data;
+                            return { label: item.FullName, value: item.FullName, idx: item.No };
+                        }));
+                    }
+                }
+            });
+        },
+        select: function (event, ui) {
+            $("#EmailManager").val(EmailManager[ui.item.idx].Email);
+        },
+        messages: {
+            noResults: "", results: ""
+        }
+    });
+
+
+        });
+
+        function OnChangeLDAP(element) {
+            if (element.checked) {
+                $("#IsLDAP").prop("checked", true);
+                $("#IsLDAP").val(true);
+
+                $("#buttonLDAP").show();
+            } else {
+
+                $("#IsLDAP").prop("checked", false);
+                $("#IsLDAP").val(false);
+                $("#buttonLDAP").hide();
+            }
+        }
+
+        //function OnChangeFullName() {
+
+        //    var id = $("#FullName").val();
+
+        //    $.post('/Users/OnchangeUser?FullName=' + id,
+        //        function (data) {
+        //            if (data.successget == true) {
+        //                var user = data.User[0];
+        //                $("#Email").val(user.Email);
+        //                $("#Division").val(user.Division);
+        //                $("#Telephone").val(user.Telephone);
+        //                $("#EmailManager").val(user.EmailManager);
+        //                $("#ManagerName").val(user.ManagerName);
+        //            }
+        //        }, 'json');
+        //}
+
+        function removeTag(input) {
+            var tag = /['<>{}*]/gi;
+            input.value = input.value.replace(tag, "");
+        }
+
+        function onlyNumber(input) {
+            var regex = /[^0-9]/g;
+            input.value = input.value.replace(regex, "");
+        }
+
+        $('#submitButton').click(function (e) {
+            e.preventDefault();
+            if ($("#Company").val() === "") {
+                swal("Warning", "Please choose Company you desire !", "warning");
+            }
+            else if ($("#UserGroup").val() === "") {
+                swal("Warning", "Please choose User Group you desire !", "warning");
+            }
+            else if ($("#UserName").val() === "") {
+                swal("Warning", "Please fill in Username Field !", "warning");
+            }
+            else if ($("#Password").val() === "") {
+                swal("Warning", "Please fill in Password Field !", "warning");
+            }
+            else {
+
+                if ($("#IsActive").prop("checked")) {
+                    $("#IsActive").val(true);
+                } else {
+                    $("#IsActive").val(false);
+                }
+
+                if ($("#IsLDAP").prop("checked")) {
+                    $("#IsLDAP").val(true);
+                } else {
+                    $("#IsLDAP").val(false);
+                }
+
+                var CompanyId = $("#Company").val();
+                var Email = $("#Email").val();
+                var IsLDAP = $("#IsLDAP").val();
+                var Password = $("#Password").val();
+                var UserGroupId = $("#UserGroup").val();
+                var FullName = $("#FullName").val();
+                var Telephone = $("#Telephone").val();
+                var ManagerName = $("#ManagerName").val();
+                var EmailManager = $("#EmailManager").val();
+                var Division = $("#Division").val();
+                var IsActive = $("#IsActive").val();
+                var UserName = $("#UserName").val();
+                var photo = $("#photo").val();
+
+
+                var param = {
+                    "CompanyId": CompanyId,
+                    "Email": Email,
+                    "IsLDAP": IsLDAP,
+                    "Password": Password,
+                    "UserGroupId": UserGroupId,
+                    "FullName": FullName,
+                    "Telephone": Telephone,
+                    "ManagerName": ManagerName,
+                    "EmailManager": EmailManager,
+                    "Division": Division,
+                    "IsActive": IsActive,
+                    "UserName": UserName,
+                    "Photos": photo
+                };
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("CreateUsers", "Users")',
+                    data: param,
+                    dataType: 'json',
+                    success: function (data) {
+                        if (data.successinsert) {
+                            swal("Good job!", "Success! Your data has been successfully saved.", "success");
+                            setTimeout(function () {
+                                window.location.href = '@Url.Action("Users", "Users")';
+                            }, 4000);
+                        } else {
+                            swal("Error", data.Remark, "error");
+                        }
+                },
+                    error: function (error) {
+                        swal("Error", "An error occurred while saving the data.", "error");
+                }
+            });
+        }
+        });
+
+        $('#buttonLDAP').click(function (e) {
+            e.preventDefault();
+
+            var UserName = $("#UserName").val();
+            var Password = $("#Password").val();
+
+            var param = {
+                "UserName": UserName,
+                "Password": Password
+            };
+
+            $.post('@Url.Action("TestLDAP", "Users")', param,
+                function (data) {
+                    if (data.successtest == true) {
+                        $("#Remark").show();
+                        $("#Remark").text("Test Connection Success !");
+                        $("#Remark").css('color', '#32CD32')
+
+                        $("#FullName").val(data.FullName);
+                        $("#Email").val(data.Email);
+
+                        $("#EmailManager").val(data.EmailManager);
+                        $("#Division").val(data.Division);
+                        $("#Telephone").val(data.Telephone);
+                        $("#photo").val(data.imageOri);
+
+                        document.getElementById("photoImage").src = data.imgSrc;
+
+                    } else {
+                        $("#Remark").show();
+                        $("#Remark").text(data.Error);
+                        $("#Remark").css('color', '#8B0000')
+                    }
+                }, 'json');
+        });
+
+
+        //function TestConnectLDAP() {
+        //    var UserName = $("#UserName").val();
+        //    var Password = $("#Password").val();
+
+        //    var param = {
+        //        "UserName": UserName,
+        //        "Password": Password
+        //    };
+
+        //    $.post('/Setting/TestLDAP', param,
+        //        function (data) {
+        //            if (data.successtest == true) {
+        //                $("#Remark").show();
+        //                $("#Remark").text("Test Connection Success !");
+        //                $("#Remark").css('color', '#32CD32')
+
+        //                $("#FullName").val(data.FullName);
+        //                $("#Email").val(data.Email);
+
+        //                $("#EmailManager").val(data.EmailManager);
+        //                $("#Division").val(data.Division);
+        //                $("#Telephone").val(data.Telephone);
+        //                $("#photo").val(data.imageOri);
+
+        //                /*document.getElementById("photoImage").src = data.imgSrc;*/
+
+        //            } else {
+        //                $("#Remark").show();
+        //                $("#Remark").text(data.Error);
+        //                $("#Remark").css('color', '#8B0000')
+        //            }
+        //        }, 'json');
+        //}
+
+    </script>
+}

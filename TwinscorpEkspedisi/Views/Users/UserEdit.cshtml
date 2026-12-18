@@ -1,0 +1,271 @@
+@model TwinscorpEkspedisi.Models.UsersModels
+
+@{
+    ViewBag.Title = "Edit User";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section styles{
+    <link href="~/Assets/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css" />
+}
+
+<div id="wrapper">
+    <!-- Start right Content here -->
+    <div class="content-page">
+        <!-- Start content -->
+        <div class="content">
+            <div class="container">
+                <!-- Page-Title -->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="page-header-title">
+                            <h4 class="pull-left page-title">@ViewBag.Title</h4>
+                            <ol class="breadcrumb pull-right">
+                                <li><a href="#">Twinscorp Ekspedisi</a></li>
+                                <li class="active">@ViewBag.Title</li>
+                            </ol>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form class="">
+                                        <div class="form-group">
+                                            <label>Company</label>
+                                            @Html.DropDownListFor(m => m.CompanyId, (IEnumerable<SelectListItem>)ViewBag.CompanyList, new { @class = "form-control select2" })
+                                        </div>
+                                        <div class="form-group">
+                                            <label>User Group</label>
+                                            @Html.DropDownListFor(m => m.UserGroupId, (IEnumerable<SelectListItem>)ViewBag.UserGroupList, new { @class = "form-control select2" })
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Full Name</label>
+                                            @Html.TextBoxFor(m => m.FullName, null, new { @class = "form-control", @onkeyup = "removeTag(this)" })
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label>No. Telephone</label>
+                                            @Html.TextBoxFor(m => m.Telephone, null, new { @class = "form-control", @onkeyup = "onlyNumber(this)" })
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Email</label>
+                                            @Html.TextBoxFor(m => m.Email, null, new { @class = "form-control", @onkeyup = "removeTag(this)" })
+                                        </div>
+                                        <div class="form-group">
+                                            @Html.HiddenFor(m => m.UsersId)
+                                            <label>Username</label>
+                                            @Html.TextBoxFor(m => m.UserName, null, new { @class = "form-control", @onkeyup = "removeTag(this)" })
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Password</label>
+                                            @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                                        </div>
+
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form action="">
+                                        <div class="form-group">
+                                            <div class="form-group">
+                                                <label>Manager Name</label>
+                                                @Html.TextBoxFor(m => m.ManagerName, null, new { @class = "form-control", @onkeyup = "removeTag(this)" })
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Email Manager</label>
+                                                @Html.TextBoxFor(m => m.EmailManager, null, new { @class = "form-control", @onkeyup = "removeTag(this)" })
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Division</label>
+                                                @Html.TextBoxFor(m => m.Division, null, new { @class = "form-control", @onkeyup = "removeTag(this)" })
+                                            </div>
+                                            <div class="form-group">
+                                                <label> </label>
+                                                <div>
+                                                    @Html.CheckBoxFor(m => m.IsActive, new { style = "width: 17px; height: 17px;" })
+                                                    <label>Is Active</label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label> </label>
+                                                <div>
+                                                    @Html.CheckBoxFor(m => m.IsLDAP, new { style = "width: 17px; height: 17px;", onchange = "OnChangeLDAP(this)" })
+                                                    <label>Is LDAP</label>
+                                                </div>
+                                            </div>
+                                            @*<div class="form-group">
+                                                    <img src="" style="width:60px;height:57px;" alt="Image" id="photoImage" />
+                                                    @Html.HiddenFor(x => x.photo)
+                                                </div>*@
+
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form class="">
+                                        <div class="text-left">
+                                            <button id="buttonLDAP" type="submit" class="btn btn-success waves-effect waves-light" onclick="TestConnectLDAP()">
+                                                <i class="fa fa-chain"></i>&nbsp; Check LDAP
+                                            </button>
+                                            @Html.HiddenFor(m => m.Remark, new { id = "Remark" })
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form class="">
+                                        <div class="text-right">
+                                            <button id="submitButton" type="submit" class="btn btn-primary waves-effect waves-light" onclick="">
+                                                <i class="fa fa-save"></i>&nbsp; Submit
+                                            </button>
+                                            <a href="@Url.Action("Users", "Users")" class="btn btn-dark waves-effect m-l-5"><i class="fa fa-mail-reply "></i>&nbsp; Back</a>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+
+    <!-- Select2  -->
+    <script src="~/Assets/select2/dist/js/select2.full.min.js"></script>
+    <script src="~/Assets/select2/dist/js/select2.min.js"></script>
+
+    <!-- Sweet-Alert  -->
+    <script src="~/Assets/plugins/bootstrap-sweetalert/sweet-alert.min.js"></script>
+    <script src="~/Assets/pages/sweet-alert.init.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $(".select2").select2({
+                placeholder: "Please Select",
+                width: '100%'
+            });
+
+            document.getElementById("EmailManager").readOnly = true;
+            $("#EmailManager").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+
+            $("#Password").attr("type", "password");
+
+            if ($("#IsLDAP").prop("checked")) {
+                $("#buttonLDAP").show();
+            } else {
+                $("#IsLDAP").val(false);
+                $("#buttonLDAP").hide();
+            }
+
+            $("#Remark").hide();
+
+        });
+
+        function removeTag(input) {
+            var tag = /[<>{}]/gi;
+            input.value = input.value.replace(tag, "");
+        }
+
+        function onlyNumber(input) {
+            var tag = /[^0-9]/g;
+            input.value = input.value.replace(tag, "");
+        }
+
+        $('#submitButton').click(function (e) {
+            e.preventDefault();
+                if ($("#CompanyId").val() === "") {
+                    swal("Warning", "Please choose Company you desire !", "warning");
+                }
+                else if ($("#UserGroupId").val() === "") {
+                    swal("Warning", "Please choose User Group you desire !", "warning");
+                }
+                else if ($("#UserName").val() === "") {
+                    swal("Warning", "Please fill in Username Field !", "warning");
+                }
+                else if ($("#Password").val() === "") {
+                    swal("Warning", "Please fill in Password Field !", "warning");
+        }
+        else {
+
+            if ($("#IsActive").prop("checked")) {
+                $("#IsActive").val(true);
+            } else {
+                $("#IsActive").val(false);
+            }
+
+            if ($("#IsLDAP").prop("checked")) {
+                $("#IsLDAP").val(true);
+            } else {
+                $("#IsLDAP").val(false);
+            }
+
+            var UserId = $("#UsersId").val();
+            var CompanyId = $("#CompanyId").val();
+            var Email = $("#Email").val();
+            var IsLDAP = $("#IsLDAP").val();
+            var Password = $("#Password").val();
+            var UserGroupId = $("#UserGroupId").val();
+            var FullName = $("#FullName").val();
+            var Telephone = $("#Telephone").val();
+            var ManagerName = $("#ManagerName").val();
+            var EmailManager = $("#EmailManager").val();
+            var Division = $("#Division").val();
+            var IsActive = $("#IsActive").val();
+            var UserName = $("#UserName").val();
+            //var photo = $("#photo").val();
+
+
+            var param = {
+                "UsersId" : UserId,
+                "CompanyId": CompanyId,
+                "Email": Email,
+                "IsLDAP": IsLDAP,
+                "Password": Password,
+                "UserGroupId": UserGroupId,
+                "FullName": FullName,
+                "Telephone": Telephone,
+                "ManagerName": ManagerName,
+                "EmailManager": EmailManager,
+                "Division": Division,
+                "IsActive": IsActive,
+                "UserName": UserName
+                /*"Photos": photo*/
+            };
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("UpdateUsers", "Users")',
+                data: param,
+                dataType: 'json',
+                success: function (data) {
+                    if (data.successinsert) {
+                        swal("Good job!", "Your data has been successfully updated.", "success");
+                        setTimeout(function () {
+                            window.location.href = '@Url.Action("Users", "Users")';
+                        }, 3000);
+                    } else {
+                        swal("Error", data.Remark, "error");
+                    }
+                },
+                error: function (error) {
+                    swal("Error", "An error occurred while saving the data.", "error");
+                }
+            });
+        }
+      });
+
+    </script>
+}

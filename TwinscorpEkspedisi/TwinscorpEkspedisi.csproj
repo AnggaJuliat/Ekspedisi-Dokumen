@@ -1,0 +1,1835 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{88AD4C1F-8386-48B9-89B9-BEDBE1AEDC11}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>TwinscorpEkspedisi</RootNamespace>
+    <AssemblyName>TwinscorpEkspedisi</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44335</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.20.0.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\packages\DocumentFormat.OpenXml.2.20.0\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=6.2.10.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.6.2.10\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=6.1.1.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.Interfaces.6.1.1\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.System.Drawing, Version=6.1.1.0, Culture=neutral, PublicKeyToken=2308d35469c9bac0, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.System.Drawing.6.1.1\lib\net462\EPPlus.System.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.4\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.4\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.4\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=1.4.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.1.4.1\lib\net46\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.2\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.2.2\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.2.2\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=4.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.4.2.2\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.0.1\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="OfficeOpenXml.Core.ExcelPackage, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\OfficeOpenXml.Core.ExcelPackage.1.0.0\lib\net46\OfficeOpenXml.Core.ExcelPackage.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.DirectoryServices.Protocols" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.FileSystem.Primitives, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.FileSystem.Primitives.4.0.1\lib\net46\System.IO.FileSystem.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Packaging, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Packaging.4.0.0\lib\net46\System.IO.Packaging.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Threading.Tasks" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.cs" />
+    <Compile Include="Controllers\AuthController.cs" />
+    <Compile Include="Controllers\CompanyController.cs" />
+    <Compile Include="Controllers\ConfigEmailController.cs" />
+    <Compile Include="Controllers\CourierController.cs" />
+    <Compile Include="Controllers\ErrorController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ItemCategoryController.cs" />
+    <Compile Include="Controllers\ItemSubCategoryController.cs" />
+    <Compile Include="Controllers\OrdersController.cs" />
+    <Compile Include="Controllers\ReportController.cs" />
+    <Compile Include="Controllers\StatusController.cs" />
+    <Compile Include="Controllers\UsersController.cs" />
+    <Compile Include="Controllers\UserGroupController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\css\bootstrap.min.css" />
+    <Content Include="Assets\css\icons.css" />
+    <Content Include="Assets\css\style.css" />
+    <Content Include="Assets\css\_core.css" />
+    <Content Include="Assets\fonts\fontawesome-webfont.svg" />
+    <Content Include="Assets\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Assets\fonts\ionicons.svg" />
+    <Content Include="Assets\fonts\materialdesignicons-webfont.svg" />
+    <Content Include="Assets\fonts\themify.svg" />
+    <Content Include="Assets\icons\font-awesome\css\font-awesome.css" />
+    <Content Include="Assets\icons\font-awesome\css\mixins.css" />
+    <Content Include="Assets\icons\font-awesome\css\variables.css" />
+    <Content Include="Assets\icons\font-awesome\fonts\fontawesome-webfont.svg" />
+    <Content Include="Assets\icons\ionicons\css\ionicons.css" />
+    <Content Include="Assets\icons\ionicons\css\ionicons.min.css" />
+    <Content Include="Assets\icons\ionicons\css\_ionicons-variables.css" />
+    <Content Include="Assets\icons\ionicons\fonts\ionicons.svg" />
+    <Content Include="Assets\icons\ionicons\png\512\alert-circled.png" />
+    <Content Include="Assets\icons\ionicons\png\512\alert.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-add-contact.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-add.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-alarm.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-archive.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-arrow-back.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-arrow-down-left.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-arrow-down-right.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-arrow-up-left.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-arrow-up-right.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-battery.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-book.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-calendar.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-call.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-camera.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-chat.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-checkmark.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-clock.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-close.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-contact.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-contacts.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-data.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-developer.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-display.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-download.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-dropdown.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-earth.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-folder.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-forums.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-friends.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-hand.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-image.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-inbox.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-information.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-keypad.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-lightbulb.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-locate.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-location.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-mail.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-microphone.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-mixer.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-more.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-note.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-playstore.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-printer.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-promotion.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-reminder.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-remove.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-search.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-send.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-settings.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-share.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-social-user.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-social.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-sort.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-star.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-stopwatch.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-storage.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-system-back.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-system-home.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-system-windows.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-timer.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-trash.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-volume.png" />
+    <Content Include="Assets\icons\ionicons\png\512\android-wifi.png" />
+    <Content Include="Assets\icons\ionicons\png\512\archive.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-down-a.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-down-b.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-down-c.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-expand.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-graph-down-left.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-graph-down-right.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-graph-up-left.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-graph-up-right.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-left-a.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-left-b.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-left-c.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-move.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-resize.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-return-left.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-return-right.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-right-a.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-right-b.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-right-c.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-shrink.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-swap.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-up-a.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-up-b.png" />
+    <Content Include="Assets\icons\ionicons\png\512\arrow-up-c.png" />
+    <Content Include="Assets\icons\ionicons\png\512\at.png" />
+    <Content Include="Assets\icons\ionicons\png\512\bag.png" />
+    <Content Include="Assets\icons\ionicons\png\512\battery-charging.png" />
+    <Content Include="Assets\icons\ionicons\png\512\battery-empty.png" />
+    <Content Include="Assets\icons\ionicons\png\512\battery-full.png" />
+    <Content Include="Assets\icons\ionicons\png\512\battery-half.png" />
+    <Content Include="Assets\icons\ionicons\png\512\battery-low.png" />
+    <Content Include="Assets\icons\ionicons\png\512\beaker.png" />
+    <Content Include="Assets\icons\ionicons\png\512\beer.png" />
+    <Content Include="Assets\icons\ionicons\png\512\bluetooth.png" />
+    <Content Include="Assets\icons\ionicons\png\512\bookmark.png" />
+    <Content Include="Assets\icons\ionicons\png\512\briefcase.png" />
+    <Content Include="Assets\icons\ionicons\png\512\bug.png" />
+    <Content Include="Assets\icons\ionicons\png\512\calculator.png" />
+    <Content Include="Assets\icons\ionicons\png\512\calendar.png" />
+    <Content Include="Assets\icons\ionicons\png\512\camera.png" />
+    <Content Include="Assets\icons\ionicons\png\512\card.png" />
+    <Content Include="Assets\icons\ionicons\png\512\chatbox-working.png" />
+    <Content Include="Assets\icons\ionicons\png\512\chatbox.png" />
+    <Content Include="Assets\icons\ionicons\png\512\chatboxes.png" />
+    <Content Include="Assets\icons\ionicons\png\512\chatbubble-working.png" />
+    <Content Include="Assets\icons\ionicons\png\512\chatbubble.png" />
+    <Content Include="Assets\icons\ionicons\png\512\chatbubbles.png" />
+    <Content Include="Assets\icons\ionicons\png\512\checkmark-circled.png" />
+    <Content Include="Assets\icons\ionicons\png\512\checkmark-round.png" />
+    <Content Include="Assets\icons\ionicons\png\512\checkmark.png" />
+    <Content Include="Assets\icons\ionicons\png\512\chevron-down.png" />
+    <Content Include="Assets\icons\ionicons\png\512\chevron-left.png" />
+    <Content Include="Assets\icons\ionicons\png\512\chevron-right.png" />
+    <Content Include="Assets\icons\ionicons\png\512\chevron-up.png" />
+    <Content Include="Assets\icons\ionicons\png\512\clipboard.png" />
+    <Content Include="Assets\icons\ionicons\png\512\clock.png" />
+    <Content Include="Assets\icons\ionicons\png\512\close-circled.png" />
+    <Content Include="Assets\icons\ionicons\png\512\close-round.png" />
+    <Content Include="Assets\icons\ionicons\png\512\close.png" />
+    <Content Include="Assets\icons\ionicons\png\512\cloud.png" />
+    <Content Include="Assets\icons\ionicons\png\512\code-download.png" />
+    <Content Include="Assets\icons\ionicons\png\512\code-working.png" />
+    <Content Include="Assets\icons\ionicons\png\512\code.png" />
+    <Content Include="Assets\icons\ionicons\png\512\coffee.png" />
+    <Content Include="Assets\icons\ionicons\png\512\compass.png" />
+    <Content Include="Assets\icons\ionicons\png\512\compose.png" />
+    <Content Include="Assets\icons\ionicons\png\512\connection-bars.png" />
+    <Content Include="Assets\icons\ionicons\png\512\contrast.png" />
+    <Content Include="Assets\icons\ionicons\png\512\disc.png" />
+    <Content Include="Assets\icons\ionicons\png\512\document-text.png" />
+    <Content Include="Assets\icons\ionicons\png\512\document.png" />
+    <Content Include="Assets\icons\ionicons\png\512\drag.png" />
+    <Content Include="Assets\icons\ionicons\png\512\earth.png" />
+    <Content Include="Assets\icons\ionicons\png\512\edit.png" />
+    <Content Include="Assets\icons\ionicons\png\512\egg.png" />
+    <Content Include="Assets\icons\ionicons\png\512\eject.png" />
+    <Content Include="Assets\icons\ionicons\png\512\email.png" />
+    <Content Include="Assets\icons\ionicons\png\512\eye-disabled.png" />
+    <Content Include="Assets\icons\ionicons\png\512\eye.png" />
+    <Content Include="Assets\icons\ionicons\png\512\female.png" />
+    <Content Include="Assets\icons\ionicons\png\512\filing.png" />
+    <Content Include="Assets\icons\ionicons\png\512\film-marker.png" />
+    <Content Include="Assets\icons\ionicons\png\512\flag.png" />
+    <Content Include="Assets\icons\ionicons\png\512\flash-off.png" />
+    <Content Include="Assets\icons\ionicons\png\512\flash.png" />
+    <Content Include="Assets\icons\ionicons\png\512\flask.png" />
+    <Content Include="Assets\icons\ionicons\png\512\folder.png" />
+    <Content Include="Assets\icons\ionicons\png\512\fork-repo.png" />
+    <Content Include="Assets\icons\ionicons\png\512\fork.png" />
+    <Content Include="Assets\icons\ionicons\png\512\forward.png" />
+    <Content Include="Assets\icons\ionicons\png\512\game-controller-a.png" />
+    <Content Include="Assets\icons\ionicons\png\512\game-controller-b.png" />
+    <Content Include="Assets\icons\ionicons\png\512\gear-a.png" />
+    <Content Include="Assets\icons\ionicons\png\512\gear-b.png" />
+    <Content Include="Assets\icons\ionicons\png\512\grid.png" />
+    <Content Include="Assets\icons\ionicons\png\512\hammer.png" />
+    <Content Include="Assets\icons\ionicons\png\512\headphone.png" />
+    <Content Include="Assets\icons\ionicons\png\512\heart.png" />
+    <Content Include="Assets\icons\ionicons\png\512\help-buoy.png" />
+    <Content Include="Assets\icons\ionicons\png\512\help-circled.png" />
+    <Content Include="Assets\icons\ionicons\png\512\help.png" />
+    <Content Include="Assets\icons\ionicons\png\512\home.png" />
+    <Content Include="Assets\icons\ionicons\png\512\icecream.png" />
+    <Content Include="Assets\icons\ionicons\png\512\icon-social-google-plus-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\icon-social-google-plus.png" />
+    <Content Include="Assets\icons\ionicons\png\512\image.png" />
+    <Content Include="Assets\icons\ionicons\png\512\images.png" />
+    <Content Include="Assets\icons\ionicons\png\512\information-circled.png" />
+    <Content Include="Assets\icons\ionicons\png\512\information.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ionic.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-alarm-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-alarm.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-albums-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-albums.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-arrow-back.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-arrow-down.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-arrow-forward.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-arrow-left.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-arrow-right.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-arrow-thin-down.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-arrow-thin-left.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-arrow-thin-right.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-arrow-thin-up.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-arrow-up.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-at-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-at.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-bell-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-bell.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-bolt-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-bolt.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-bookmarks-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-bookmarks.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-box-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-box.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-briefcase-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-briefcase.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-browsers-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-browsers.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-calculator-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-calculator.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-calendar-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-calendar.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-camera-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-camera.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-cart-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-cart.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-chatboxes-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-chatboxes.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-chatbubble-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-chatbubble.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-checkmark-empty.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-checkmark-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-checkmark.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-circle-filled.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-circle-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-clock-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-clock.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-close-empty.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-close-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-close.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-cloud-download-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-cloud-download.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-cloud-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-cloud-upload-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-cloud-upload.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-cloud.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-cloudy-night-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-cloudy-night.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-cloudy-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-cloudy.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-cog-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-cog.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-compose-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-compose.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-contact-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-contact.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-copy-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-copy.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-download-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-download.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-drag.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-email-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-email.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-eye-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-eye.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-fastforward-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-fastforward.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-filing-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-filing.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-film-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-film.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-flag-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-flag.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-folder-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-folder.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-gear-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-gear.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-glasses-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-glasses.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-heart-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-heart.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-help-empty.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-help-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-help.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-infinite-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-infinite.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-information-empty.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-information-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-information.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-ionic-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-keypad-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-keypad.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-lightbulb-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-lightbulb.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-location-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-location.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-locked-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-locked.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-medkit-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-medkit.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-mic-off.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-mic-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-mic.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-minus-empty.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-minus-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-minus.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-monitor-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-monitor.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-moon-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-moon.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-more-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-more.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-musical-note.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-musical-notes.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-navigate-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-navigate.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-paperplane-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-paperplane.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-partlysunny-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-partlysunny.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-pause-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-pause.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-people-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-people.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-person-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-person.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-personadd-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-personadd.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-photos-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-photos.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-pie-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-pie.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-play-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-play.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-plus-empty.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-plus-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-plus.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-pricetag-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-pricetag.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-printer-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-printer.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-rainy-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-rainy.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-recording-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-recording.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-redo-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-redo.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-refresh-empty.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-refresh-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-refresh.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-reload.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-rewind-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-rewind.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-search-strong.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-search.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-skipbackward-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-skipbackward.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-skipforward-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-skipforward.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-snowy.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-speedometer-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-speedometer.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-star-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-star.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-stopwatch-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-stopwatch.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-sunny-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-sunny.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-telephone-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-telephone.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-thunderstorm-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-thunderstorm.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-time-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-time.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-timer-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-timer.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-trash-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-trash.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-undo-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-undo.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-unlocked-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-unlocked.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-upload-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-upload.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-videocam-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-videocam.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-volume-high.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-volume-low.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-wineglass-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-wineglass.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-world-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ios7-world.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ipad.png" />
+    <Content Include="Assets\icons\ionicons\png\512\iphone.png" />
+    <Content Include="Assets\icons\ionicons\png\512\ipod.png" />
+    <Content Include="Assets\icons\ionicons\png\512\jet.png" />
+    <Content Include="Assets\icons\ionicons\png\512\key.png" />
+    <Content Include="Assets\icons\ionicons\png\512\knife.png" />
+    <Content Include="Assets\icons\ionicons\png\512\laptop.png" />
+    <Content Include="Assets\icons\ionicons\png\512\leaf.png" />
+    <Content Include="Assets\icons\ionicons\png\512\levels.png" />
+    <Content Include="Assets\icons\ionicons\png\512\lightbulb.png" />
+    <Content Include="Assets\icons\ionicons\png\512\link.png" />
+    <Content Include="Assets\icons\ionicons\png\512\load-a.png" />
+    <Content Include="Assets\icons\ionicons\png\512\load-b.png" />
+    <Content Include="Assets\icons\ionicons\png\512\load-c.png" />
+    <Content Include="Assets\icons\ionicons\png\512\load-d.png" />
+    <Content Include="Assets\icons\ionicons\png\512\location.png" />
+    <Content Include="Assets\icons\ionicons\png\512\locked.png" />
+    <Content Include="Assets\icons\ionicons\png\512\log-in.png" />
+    <Content Include="Assets\icons\ionicons\png\512\log-out.png" />
+    <Content Include="Assets\icons\ionicons\png\512\loop.png" />
+    <Content Include="Assets\icons\ionicons\png\512\magnet.png" />
+    <Content Include="Assets\icons\ionicons\png\512\male.png" />
+    <Content Include="Assets\icons\ionicons\png\512\man.png" />
+    <Content Include="Assets\icons\ionicons\png\512\map.png" />
+    <Content Include="Assets\icons\ionicons\png\512\medkit.png" />
+    <Content Include="Assets\icons\ionicons\png\512\mic-a.png" />
+    <Content Include="Assets\icons\ionicons\png\512\mic-b.png" />
+    <Content Include="Assets\icons\ionicons\png\512\mic-c.png" />
+    <Content Include="Assets\icons\ionicons\png\512\minus-circled.png" />
+    <Content Include="Assets\icons\ionicons\png\512\minus-round.png" />
+    <Content Include="Assets\icons\ionicons\png\512\minus.png" />
+    <Content Include="Assets\icons\ionicons\png\512\model-s.png" />
+    <Content Include="Assets\icons\ionicons\png\512\monitor.png" />
+    <Content Include="Assets\icons\ionicons\png\512\more.png" />
+    <Content Include="Assets\icons\ionicons\png\512\music-note.png" />
+    <Content Include="Assets\icons\ionicons\png\512\navicon-round.png" />
+    <Content Include="Assets\icons\ionicons\png\512\navicon.png" />
+    <Content Include="Assets\icons\ionicons\png\512\navigate.png" />
+    <Content Include="Assets\icons\ionicons\png\512\no-smoking.png" />
+    <Content Include="Assets\icons\ionicons\png\512\nuclear.png" />
+    <Content Include="Assets\icons\ionicons\png\512\paper-airplane.png" />
+    <Content Include="Assets\icons\ionicons\png\512\paperclip.png" />
+    <Content Include="Assets\icons\ionicons\png\512\pause.png" />
+    <Content Include="Assets\icons\ionicons\png\512\person-add.png" />
+    <Content Include="Assets\icons\ionicons\png\512\person-stalker.png" />
+    <Content Include="Assets\icons\ionicons\png\512\person.png" />
+    <Content Include="Assets\icons\ionicons\png\512\pie-graph.png" />
+    <Content Include="Assets\icons\ionicons\png\512\pin.png" />
+    <Content Include="Assets\icons\ionicons\png\512\pinpoint.png" />
+    <Content Include="Assets\icons\ionicons\png\512\pizza.png" />
+    <Content Include="Assets\icons\ionicons\png\512\plane.png" />
+    <Content Include="Assets\icons\ionicons\png\512\play.png" />
+    <Content Include="Assets\icons\ionicons\png\512\playstation.png" />
+    <Content Include="Assets\icons\ionicons\png\512\plus-circled.png" />
+    <Content Include="Assets\icons\ionicons\png\512\plus-round.png" />
+    <Content Include="Assets\icons\ionicons\png\512\plus.png" />
+    <Content Include="Assets\icons\ionicons\png\512\pound.png" />
+    <Content Include="Assets\icons\ionicons\png\512\power.png" />
+    <Content Include="Assets\icons\ionicons\png\512\pricetag.png" />
+    <Content Include="Assets\icons\ionicons\png\512\pricetags.png" />
+    <Content Include="Assets\icons\ionicons\png\512\printer.png" />
+    <Content Include="Assets\icons\ionicons\png\512\radio-waves.png" />
+    <Content Include="Assets\icons\ionicons\png\512\record.png" />
+    <Content Include="Assets\icons\ionicons\png\512\refresh.png" />
+    <Content Include="Assets\icons\ionicons\png\512\reply-all.png" />
+    <Content Include="Assets\icons\ionicons\png\512\reply.png" />
+    <Content Include="Assets\icons\ionicons\png\512\search.png" />
+    <Content Include="Assets\icons\ionicons\png\512\settings.png" />
+    <Content Include="Assets\icons\ionicons\png\512\share.png" />
+    <Content Include="Assets\icons\ionicons\png\512\shuffle.png" />
+    <Content Include="Assets\icons\ionicons\png\512\skip-backward.png" />
+    <Content Include="Assets\icons\ionicons\png\512\skip-forward.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-android-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-android.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-apple-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-apple.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-bitcoin-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-bitcoin.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-buffer-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-buffer.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-designernews-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-designernews.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-dribbble-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-dribbble.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-dropbox-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-dropbox.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-facebook-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-facebook.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-freebsd-devil.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-github-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-github.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-googleplus-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-googleplus.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-hackernews-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-hackernews.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-linkedin-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-linkedin.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-pinterest-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-pinterest.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-reddit-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-reddit.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-rss-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-rss.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-skype-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-skype.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-tumblr-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-tumblr.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-tux.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-twitter-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-twitter.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-vimeo-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-vimeo.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-windows-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-windows.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-wordpress-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-wordpress.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-yahoo-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-yahoo.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-youtube-outline.png" />
+    <Content Include="Assets\icons\ionicons\png\512\social-youtube.png" />
+    <Content Include="Assets\icons\ionicons\png\512\speakerphone.png" />
+    <Content Include="Assets\icons\ionicons\png\512\speedometer.png" />
+    <Content Include="Assets\icons\ionicons\png\512\spoon.png" />
+    <Content Include="Assets\icons\ionicons\png\512\star.png" />
+    <Content Include="Assets\icons\ionicons\png\512\stats-bars.png" />
+    <Content Include="Assets\icons\ionicons\png\512\steam.png" />
+    <Content Include="Assets\icons\ionicons\png\512\stop.png" />
+    <Content Include="Assets\icons\ionicons\png\512\thermometer.png" />
+    <Content Include="Assets\icons\ionicons\png\512\thumbsdown.png" />
+    <Content Include="Assets\icons\ionicons\png\512\thumbsup.png" />
+    <Content Include="Assets\icons\ionicons\png\512\trash-a.png" />
+    <Content Include="Assets\icons\ionicons\png\512\trash-b.png" />
+    <Content Include="Assets\icons\ionicons\png\512\umbrella.png" />
+    <Content Include="Assets\icons\ionicons\png\512\unlocked.png" />
+    <Content Include="Assets\icons\ionicons\png\512\upload.png" />
+    <Content Include="Assets\icons\ionicons\png\512\usb.png" />
+    <Content Include="Assets\icons\ionicons\png\512\videocamera.png" />
+    <Content Include="Assets\icons\ionicons\png\512\volume-high.png" />
+    <Content Include="Assets\icons\ionicons\png\512\volume-low.png" />
+    <Content Include="Assets\icons\ionicons\png\512\volume-medium.png" />
+    <Content Include="Assets\icons\ionicons\png\512\volume-mute.png" />
+    <Content Include="Assets\icons\ionicons\png\512\waterdrop.png" />
+    <Content Include="Assets\icons\ionicons\png\512\wifi.png" />
+    <Content Include="Assets\icons\ionicons\png\512\wineglass.png" />
+    <Content Include="Assets\icons\ionicons\png\512\woman.png" />
+    <Content Include="Assets\icons\ionicons\png\512\wrench.png" />
+    <Content Include="Assets\icons\ionicons\png\512\xbox.png" />
+    <Content Include="Assets\icons\ionicons\src\alert-circled.svg" />
+    <Content Include="Assets\icons\ionicons\src\alert.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-add-contact.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-add.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-alarm.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-archive.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-arrow-back.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-arrow-down-left.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-arrow-down-right.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-arrow-forward.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-arrow-up-left.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-arrow-up-right.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-battery.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-book.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-calendar.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-call.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-camera.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-chat.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-checkmark.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-clock.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-close.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-contact.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-contacts.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-data.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-developer.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-display.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-download.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-drawer.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-dropdown.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-earth.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-folder.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-forums.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-friends.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-hand.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-image.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-inbox.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-information.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-keypad.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-lightbulb.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-locate.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-location.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-mail.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-microphone.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-mixer.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-more.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-note.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-playstore.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-printer.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-promotion.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-reminder.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-remove.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-search.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-send.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-settings.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-share.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-social-user.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-social.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-sort.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-stair-drawer.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-star.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-stopwatch.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-storage.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-system-back.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-system-home.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-system-windows.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-timer.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-trash.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-user-menu.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-volume.svg" />
+    <Content Include="Assets\icons\ionicons\src\android-wifi.svg" />
+    <Content Include="Assets\icons\ionicons\src\aperture.svg" />
+    <Content Include="Assets\icons\ionicons\src\archive.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-down-a.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-down-b.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-down-c.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-expand.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-graph-down-left.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-graph-down-right.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-graph-up-left.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-graph-up-right.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-left-a.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-left-b.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-left-c.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-move.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-resize.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-return-left.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-return-right.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-right-a.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-right-b.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-right-c.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-shrink.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-swap.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-up-a.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-up-b.svg" />
+    <Content Include="Assets\icons\ionicons\src\arrow-up-c.svg" />
+    <Content Include="Assets\icons\ionicons\src\asterisk.svg" />
+    <Content Include="Assets\icons\ionicons\src\at.svg" />
+    <Content Include="Assets\icons\ionicons\src\bag.svg" />
+    <Content Include="Assets\icons\ionicons\src\battery-charging.svg" />
+    <Content Include="Assets\icons\ionicons\src\battery-empty.svg" />
+    <Content Include="Assets\icons\ionicons\src\battery-full.svg" />
+    <Content Include="Assets\icons\ionicons\src\battery-half.svg" />
+    <Content Include="Assets\icons\ionicons\src\battery-low.svg" />
+    <Content Include="Assets\icons\ionicons\src\beaker.svg" />
+    <Content Include="Assets\icons\ionicons\src\beer.svg" />
+    <Content Include="Assets\icons\ionicons\src\bluetooth.svg" />
+    <Content Include="Assets\icons\ionicons\src\bonfire.svg" />
+    <Content Include="Assets\icons\ionicons\src\bookmark.svg" />
+    <Content Include="Assets\icons\ionicons\src\briefcase.svg" />
+    <Content Include="Assets\icons\ionicons\src\bug.svg" />
+    <Content Include="Assets\icons\ionicons\src\calculator.svg" />
+    <Content Include="Assets\icons\ionicons\src\calendar.svg" />
+    <Content Include="Assets\icons\ionicons\src\camera.svg" />
+    <Content Include="Assets\icons\ionicons\src\card.svg" />
+    <Content Include="Assets\icons\ionicons\src\cash.svg" />
+    <Content Include="Assets\icons\ionicons\src\chatbox-working.svg" />
+    <Content Include="Assets\icons\ionicons\src\chatbox.svg" />
+    <Content Include="Assets\icons\ionicons\src\chatboxes.svg" />
+    <Content Include="Assets\icons\ionicons\src\chatbubble-working.svg" />
+    <Content Include="Assets\icons\ionicons\src\chatbubble.svg" />
+    <Content Include="Assets\icons\ionicons\src\chatbubbles.svg" />
+    <Content Include="Assets\icons\ionicons\src\checkmark-circled.svg" />
+    <Content Include="Assets\icons\ionicons\src\checkmark-round.svg" />
+    <Content Include="Assets\icons\ionicons\src\checkmark.svg" />
+    <Content Include="Assets\icons\ionicons\src\chevron-down.svg" />
+    <Content Include="Assets\icons\ionicons\src\chevron-left.svg" />
+    <Content Include="Assets\icons\ionicons\src\chevron-right.svg" />
+    <Content Include="Assets\icons\ionicons\src\chevron-up.svg" />
+    <Content Include="Assets\icons\ionicons\src\clipboard.svg" />
+    <Content Include="Assets\icons\ionicons\src\clock.svg" />
+    <Content Include="Assets\icons\ionicons\src\close-circled.svg" />
+    <Content Include="Assets\icons\ionicons\src\close-round.svg" />
+    <Content Include="Assets\icons\ionicons\src\close.svg" />
+    <Content Include="Assets\icons\ionicons\src\closed-captioning.svg" />
+    <Content Include="Assets\icons\ionicons\src\cloud.svg" />
+    <Content Include="Assets\icons\ionicons\src\code-download.svg" />
+    <Content Include="Assets\icons\ionicons\src\code-working.svg" />
+    <Content Include="Assets\icons\ionicons\src\code.svg" />
+    <Content Include="Assets\icons\ionicons\src\coffee.svg" />
+    <Content Include="Assets\icons\ionicons\src\compass.svg" />
+    <Content Include="Assets\icons\ionicons\src\compose.svg" />
+    <Content Include="Assets\icons\ionicons\src\connection-bars.svg" />
+    <Content Include="Assets\icons\ionicons\src\contrast.svg" />
+    <Content Include="Assets\icons\ionicons\src\cube.svg" />
+    <Content Include="Assets\icons\ionicons\src\disc.svg" />
+    <Content Include="Assets\icons\ionicons\src\document-text.svg" />
+    <Content Include="Assets\icons\ionicons\src\document.svg" />
+    <Content Include="Assets\icons\ionicons\src\drag.svg" />
+    <Content Include="Assets\icons\ionicons\src\earth.svg" />
+    <Content Include="Assets\icons\ionicons\src\edit.svg" />
+    <Content Include="Assets\icons\ionicons\src\egg.svg" />
+    <Content Include="Assets\icons\ionicons\src\eject.svg" />
+    <Content Include="Assets\icons\ionicons\src\email.svg" />
+    <Content Include="Assets\icons\ionicons\src\eye-disabled.svg" />
+    <Content Include="Assets\icons\ionicons\src\eye.svg" />
+    <Content Include="Assets\icons\ionicons\src\female.svg" />
+    <Content Include="Assets\icons\ionicons\src\filing.svg" />
+    <Content Include="Assets\icons\ionicons\src\film-marker.svg" />
+    <Content Include="Assets\icons\ionicons\src\fireball.svg" />
+    <Content Include="Assets\icons\ionicons\src\flag.svg" />
+    <Content Include="Assets\icons\ionicons\src\flame.svg" />
+    <Content Include="Assets\icons\ionicons\src\flash-off.svg" />
+    <Content Include="Assets\icons\ionicons\src\flash.svg" />
+    <Content Include="Assets\icons\ionicons\src\flask.svg" />
+    <Content Include="Assets\icons\ionicons\src\folder.svg" />
+    <Content Include="Assets\icons\ionicons\src\fork-repo.svg" />
+    <Content Include="Assets\icons\ionicons\src\fork.svg" />
+    <Content Include="Assets\icons\ionicons\src\forward.svg" />
+    <Content Include="Assets\icons\ionicons\src\funnel.svg" />
+    <Content Include="Assets\icons\ionicons\src\game-controller-a.svg" />
+    <Content Include="Assets\icons\ionicons\src\game-controller-b.svg" />
+    <Content Include="Assets\icons\ionicons\src\gear-a.svg" />
+    <Content Include="Assets\icons\ionicons\src\gear-b.svg" />
+    <Content Include="Assets\icons\ionicons\src\grid.svg" />
+    <Content Include="Assets\icons\ionicons\src\hammer.svg" />
+    <Content Include="Assets\icons\ionicons\src\happy.svg" />
+    <Content Include="Assets\icons\ionicons\src\headphone.svg" />
+    <Content Include="Assets\icons\ionicons\src\heart-broken.svg" />
+    <Content Include="Assets\icons\ionicons\src\heart.svg" />
+    <Content Include="Assets\icons\ionicons\src\help-buoy.svg" />
+    <Content Include="Assets\icons\ionicons\src\help-circled.svg" />
+    <Content Include="Assets\icons\ionicons\src\help.svg" />
+    <Content Include="Assets\icons\ionicons\src\home.svg" />
+    <Content Include="Assets\icons\ionicons\src\icecream.svg" />
+    <Content Include="Assets\icons\ionicons\src\icon-social-google-plus-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\icon-social-google-plus.svg" />
+    <Content Include="Assets\icons\ionicons\src\image.svg" />
+    <Content Include="Assets\icons\ionicons\src\images.svg" />
+    <Content Include="Assets\icons\ionicons\src\information-circled.svg" />
+    <Content Include="Assets\icons\ionicons\src\information.svg" />
+    <Content Include="Assets\icons\ionicons\src\ionic.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-alarm-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-alarm.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-albums-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-albums.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-americanfootball-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-americanfootball.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-analytics-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-analytics.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-arrow-back.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-arrow-down.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-arrow-forward.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-arrow-left.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-arrow-right.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-arrow-thin-down.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-arrow-thin-left.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-arrow-thin-right.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-arrow-thin-up.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-arrow-up.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-at-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-at.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-barcode-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-barcode.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-baseball-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-baseball.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-basketball-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-basketball.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-bell-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-bell.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-bolt-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-bolt.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-bookmarks-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-bookmarks.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-box-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-box.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-briefcase-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-briefcase.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-browsers-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-browsers.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-calculator-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-calculator.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-calendar-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-calendar.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-camera-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-camera.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-cart-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-cart.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-chatboxes-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-chatboxes.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-chatbubble-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-chatbubble.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-checkmark-empty.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-checkmark-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-checkmark.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-circle-filled.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-circle-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-clock-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-clock.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-close-empty.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-close-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-close.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-cloud-download-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-cloud-download.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-cloud-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-cloud-upload-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-cloud-upload.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-cloud.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-cloudy-night-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-cloudy-night.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-cloudy-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-cloudy.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-cog-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-cog.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-compose-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-compose.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-contact-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-contact.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-copy-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-copy.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-download-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-download.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-drag.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-email-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-email.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-expand.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-eye-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-eye.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-fastforward-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-fastforward.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-filing-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-filing.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-film-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-film.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-flag-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-flag.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-folder-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-folder.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-football-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-football.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-gear-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-gear.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-glasses-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-glasses.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-heart-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-heart.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-help-empty.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-help-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-help.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-home-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-home.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-infinite-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-infinite.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-information-empty.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-information-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-information.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-ionic-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-keypad-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-keypad.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-lightbulb-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-lightbulb.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-location-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-location.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-locked-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-locked.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-loop-strong.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-loop.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-medkit-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-medkit.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-mic-off.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-mic-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-mic.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-minus-empty.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-minus-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-minus.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-monitor-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-monitor.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-moon-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-moon.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-more-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-more.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-musical-note.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-musical-notes.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-navigate-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-navigate.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-paper-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-paper.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-paperplane-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-paperplane.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-partlysunny-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-partlysunny.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-pause-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-pause.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-paw-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-paw.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-people-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-people.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-person-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-person.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-personadd-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-personadd.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-photos-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-photos.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-pie-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-pie.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-play-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-play.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-plus-empty.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-plus-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-plus.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-pricetag-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-pricetag.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-pricetags-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-pricetags.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-printer-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-printer.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-pulse-strong.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-pulse.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-rainy-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-rainy.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-recording-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-recording.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-redo-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-redo.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-refresh-empty.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-refresh-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-refresh.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-reload.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-reverse-camera-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-reverse-camera.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-rewind-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-rewind.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-search-strong.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-search.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-settings-strong.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-settings.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-shrink.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-skipbackward-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-skipbackward.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-skipforward-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-skipforward.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-snowy.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-speedometer-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-speedometer.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-star-half.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-star-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-star.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-stopwatch-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-stopwatch.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-sunny-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-sunny.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-telephone-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-telephone.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-tennisball-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-tennisball.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-thunderstorm-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-thunderstorm.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-time-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-time.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-timer-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-timer.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-toggle-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-toggle.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-trash-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-trash.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-undo-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-undo.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-unlocked-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-unlocked.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-upload-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-upload.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-videocam-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-videocam.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-volume-high.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-volume-low.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-wineglass-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-wineglass.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-world-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\ios7-world.svg" />
+    <Content Include="Assets\icons\ionicons\src\ipad.svg" />
+    <Content Include="Assets\icons\ionicons\src\iphone.svg" />
+    <Content Include="Assets\icons\ionicons\src\ipod.svg" />
+    <Content Include="Assets\icons\ionicons\src\jet.svg" />
+    <Content Include="Assets\icons\ionicons\src\key.svg" />
+    <Content Include="Assets\icons\ionicons\src\knife.svg" />
+    <Content Include="Assets\icons\ionicons\src\laptop.svg" />
+    <Content Include="Assets\icons\ionicons\src\leaf.svg" />
+    <Content Include="Assets\icons\ionicons\src\levels.svg" />
+    <Content Include="Assets\icons\ionicons\src\lightbulb.svg" />
+    <Content Include="Assets\icons\ionicons\src\link.svg" />
+    <Content Include="Assets\icons\ionicons\src\load-a.svg" />
+    <Content Include="Assets\icons\ionicons\src\load-b.svg" />
+    <Content Include="Assets\icons\ionicons\src\load-c.svg" />
+    <Content Include="Assets\icons\ionicons\src\load-d.svg" />
+    <Content Include="Assets\icons\ionicons\src\location.svg" />
+    <Content Include="Assets\icons\ionicons\src\locked.svg" />
+    <Content Include="Assets\icons\ionicons\src\log-in.svg" />
+    <Content Include="Assets\icons\ionicons\src\log-out.svg" />
+    <Content Include="Assets\icons\ionicons\src\loop.svg" />
+    <Content Include="Assets\icons\ionicons\src\magnet.svg" />
+    <Content Include="Assets\icons\ionicons\src\male.svg" />
+    <Content Include="Assets\icons\ionicons\src\man.svg" />
+    <Content Include="Assets\icons\ionicons\src\map.svg" />
+    <Content Include="Assets\icons\ionicons\src\medkit.svg" />
+    <Content Include="Assets\icons\ionicons\src\merge.svg" />
+    <Content Include="Assets\icons\ionicons\src\mic-a.svg" />
+    <Content Include="Assets\icons\ionicons\src\mic-b.svg" />
+    <Content Include="Assets\icons\ionicons\src\mic-c.svg" />
+    <Content Include="Assets\icons\ionicons\src\minus-circled.svg" />
+    <Content Include="Assets\icons\ionicons\src\minus-round.svg" />
+    <Content Include="Assets\icons\ionicons\src\minus.svg" />
+    <Content Include="Assets\icons\ionicons\src\model-s.svg" />
+    <Content Include="Assets\icons\ionicons\src\monitor.svg" />
+    <Content Include="Assets\icons\ionicons\src\more.svg" />
+    <Content Include="Assets\icons\ionicons\src\mouse.svg" />
+    <Content Include="Assets\icons\ionicons\src\music-note.svg" />
+    <Content Include="Assets\icons\ionicons\src\navicon-round.svg" />
+    <Content Include="Assets\icons\ionicons\src\navicon.svg" />
+    <Content Include="Assets\icons\ionicons\src\navigate.svg" />
+    <Content Include="Assets\icons\ionicons\src\network.svg" />
+    <Content Include="Assets\icons\ionicons\src\no-smoking.svg" />
+    <Content Include="Assets\icons\ionicons\src\nuclear.svg" />
+    <Content Include="Assets\icons\ionicons\src\outlet.svg" />
+    <Content Include="Assets\icons\ionicons\src\paper-airplane.svg" />
+    <Content Include="Assets\icons\ionicons\src\paperclip.svg" />
+    <Content Include="Assets\icons\ionicons\src\pause.svg" />
+    <Content Include="Assets\icons\ionicons\src\person-add.svg" />
+    <Content Include="Assets\icons\ionicons\src\person-stalker.svg" />
+    <Content Include="Assets\icons\ionicons\src\person.svg" />
+    <Content Include="Assets\icons\ionicons\src\pie-graph.svg" />
+    <Content Include="Assets\icons\ionicons\src\pin.svg" />
+    <Content Include="Assets\icons\ionicons\src\pinpoint.svg" />
+    <Content Include="Assets\icons\ionicons\src\pizza.svg" />
+    <Content Include="Assets\icons\ionicons\src\plane.svg" />
+    <Content Include="Assets\icons\ionicons\src\planet.svg" />
+    <Content Include="Assets\icons\ionicons\src\play.svg" />
+    <Content Include="Assets\icons\ionicons\src\playstation.svg" />
+    <Content Include="Assets\icons\ionicons\src\plus-circled.svg" />
+    <Content Include="Assets\icons\ionicons\src\plus-round.svg" />
+    <Content Include="Assets\icons\ionicons\src\plus.svg" />
+    <Content Include="Assets\icons\ionicons\src\podium.svg" />
+    <Content Include="Assets\icons\ionicons\src\pound.svg" />
+    <Content Include="Assets\icons\ionicons\src\power.svg" />
+    <Content Include="Assets\icons\ionicons\src\pricetag.svg" />
+    <Content Include="Assets\icons\ionicons\src\pricetags.svg" />
+    <Content Include="Assets\icons\ionicons\src\printer.svg" />
+    <Content Include="Assets\icons\ionicons\src\pull-request.svg" />
+    <Content Include="Assets\icons\ionicons\src\qr-scanner.svg" />
+    <Content Include="Assets\icons\ionicons\src\quote.svg" />
+    <Content Include="Assets\icons\ionicons\src\radio-waves.svg" />
+    <Content Include="Assets\icons\ionicons\src\record.svg" />
+    <Content Include="Assets\icons\ionicons\src\refresh.svg" />
+    <Content Include="Assets\icons\ionicons\src\reply-all.svg" />
+    <Content Include="Assets\icons\ionicons\src\reply.svg" />
+    <Content Include="Assets\icons\ionicons\src\ribbon-a.svg" />
+    <Content Include="Assets\icons\ionicons\src\ribbon-b.svg" />
+    <Content Include="Assets\icons\ionicons\src\sad.svg" />
+    <Content Include="Assets\icons\ionicons\src\scissors.svg" />
+    <Content Include="Assets\icons\ionicons\src\search.svg" />
+    <Content Include="Assets\icons\ionicons\src\settings.svg" />
+    <Content Include="Assets\icons\ionicons\src\share.svg" />
+    <Content Include="Assets\icons\ionicons\src\shuffle.svg" />
+    <Content Include="Assets\icons\ionicons\src\skip-backward.svg" />
+    <Content Include="Assets\icons\ionicons\src\skip-forward.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-android-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-android.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-apple-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-apple.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-bitcoin-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-bitcoin.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-buffer-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-buffer.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-designernews-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-designernews.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-dribbble-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-dribbble.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-dropbox-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-dropbox.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-facebook-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-facebook.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-foursquare-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-foursquare.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-freebsd-devil.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-github-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-github.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-google-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-google.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-googleplus-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-googleplus.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-hackernews-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-hackernews.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-instagram-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-instagram.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-linkedin-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-linkedin.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-pinterest-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-pinterest.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-reddit-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-reddit.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-rss-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-rss.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-skype-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-skype.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-tumblr-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-tumblr.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-tux.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-twitter-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-twitter.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-usd-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-usd.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-vimeo-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-vimeo.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-windows-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-windows.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-wordpress-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-wordpress.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-yahoo-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-yahoo.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-youtube-outline.svg" />
+    <Content Include="Assets\icons\ionicons\src\social-youtube.svg" />
+    <Content Include="Assets\icons\ionicons\src\speakerphone.svg" />
+    <Content Include="Assets\icons\ionicons\src\speedometer.svg" />
+    <Content Include="Assets\icons\ionicons\src\spoon.svg" />
+    <Content Include="Assets\icons\ionicons\src\star.svg" />
+    <Content Include="Assets\icons\ionicons\src\stats-bars.svg" />
+    <Content Include="Assets\icons\ionicons\src\steam.svg" />
+    <Content Include="Assets\icons\ionicons\src\stop.svg" />
+    <Content Include="Assets\icons\ionicons\src\thermometer.svg" />
+    <Content Include="Assets\icons\ionicons\src\thumbsdown.svg" />
+    <Content Include="Assets\icons\ionicons\src\thumbsup.svg" />
+    <Content Include="Assets\icons\ionicons\src\toggle-filled.svg" />
+    <Content Include="Assets\icons\ionicons\src\toggle.svg" />
+    <Content Include="Assets\icons\ionicons\src\trash-a.svg" />
+    <Content Include="Assets\icons\ionicons\src\trash-b.svg" />
+    <Content Include="Assets\icons\ionicons\src\trophy.svg" />
+    <Content Include="Assets\icons\ionicons\src\umbrella.svg" />
+    <Content Include="Assets\icons\ionicons\src\university.svg" />
+    <Content Include="Assets\icons\ionicons\src\unlocked.svg" />
+    <Content Include="Assets\icons\ionicons\src\upload.svg" />
+    <Content Include="Assets\icons\ionicons\src\usb.svg" />
+    <Content Include="Assets\icons\ionicons\src\videocamera.svg" />
+    <Content Include="Assets\icons\ionicons\src\volume-high.svg" />
+    <Content Include="Assets\icons\ionicons\src\volume-low.svg" />
+    <Content Include="Assets\icons\ionicons\src\volume-medium.svg" />
+    <Content Include="Assets\icons\ionicons\src\volume-mute.svg" />
+    <Content Include="Assets\icons\ionicons\src\wand.svg" />
+    <Content Include="Assets\icons\ionicons\src\waterdrop.svg" />
+    <Content Include="Assets\icons\ionicons\src\wifi.svg" />
+    <Content Include="Assets\icons\ionicons\src\wineglass.svg" />
+    <Content Include="Assets\icons\ionicons\src\woman.svg" />
+    <Content Include="Assets\icons\ionicons\src\wrench.svg" />
+    <Content Include="Assets\icons\ionicons\src\xbox.svg" />
+    <Content Include="Assets\icons\material-design\css\materialdesignicons.css" />
+    <Content Include="Assets\icons\material-design\css\materialdesignicons.min.css" />
+    <Content Include="Assets\icons\material-design\fonts\materialdesignicons-webfont.svg" />
+    <Content Include="Assets\icons\themify-icons\fonts\themify.svg" />
+    <Content Include="Assets\icons\themify-icons\ie7\ie7.css" />
+    <Content Include="Assets\icons\themify-icons\ie7\ie7.js" />
+    <Content Include="Assets\icons\themify-icons\themify-icons.css" />
+    <Content Include="Assets\images\big\img1.jpg" />
+    <Content Include="Assets\images\favicon-128.png" />
+    <Content Include="Assets\images\favicon.ico" />
+    <Content Include="Assets\images\Logo-Ekspedisi.png" />
+    <Content Include="Assets\images\twinscorp-favicon.svg" />
+    <Content Include="Assets\images\logo_dark.png" />
+    <Content Include="Assets\images\logo_sm.png" />
+    <Content Include="Assets\images\logo_white.png" />
+    <Content Include="Assets\images\logo_white_1.png" />
+    <Content Include="Assets\images\logo_white_2.png" />
+    <Content Include="Assets\images\round-green.png" />
+    <Content Include="Assets\images\round-grey.png" />
+    <Content Include="Assets\images\round-red.png" />
+    <Content Include="Assets\images\round-yellow.png" />
+    <Content Include="Assets\images\users\avatar-1.jpg" />
+    <Content Include="Assets\images\users\avatar-2.jpg" />
+    <Content Include="Assets\images\users\avatar-3.jpg" />
+    <Content Include="Assets\images\users\avatar-4.jpg" />
+    <Content Include="Assets\images\users\avatar-5.jpg" />
+    <Content Include="Assets\images\users\avatar-6.jpg" />
+    <Content Include="Assets\images\users\user-512.png" />
+    <Content Include="Assets\js\app.js" />
+    <Content Include="Assets\js\bootstrap.min.js" />
+    <Content Include="Assets\js\detect.js" />
+    <Content Include="Assets\js\fastclick.js" />
+    <Content Include="Assets\js\jquery.blockUI.js" />
+    <Content Include="Assets\js\jquery.min.js" />
+    <Content Include="Assets\js\jquery.nicescroll.js" />
+    <Content Include="Assets\js\jquery.scrollTo.min.js" />
+    <Content Include="Assets\js\jquery.slimscroll.js" />
+    <Content Include="Assets\js\modernizr.min.js" />
+    <Content Include="Assets\js\select2-data.js" />
+    <Content Include="Assets\js\waves.js" />
+    <Content Include="Assets\js\wow.min.js" />
+    <Content Include="Assets\pages\calendar-init.js" />
+    <Content Include="Assets\pages\chartjs.init.js" />
+    <Content Include="Assets\pages\dashborad.js" />
+    <Content Include="Assets\pages\datatables.init.js" />
+    <Content Include="Assets\pages\flot.init.js" />
+    <Content Include="Assets\pages\form-advanced.js" />
+    <Content Include="Assets\pages\gmaps.js" />
+    <Content Include="Assets\pages\jvectormap.init.js" />
+    <Content Include="Assets\pages\morris.init.js" />
+    <Content Include="Assets\pages\sweet-alert.init.js" />
+    <Content Include="Assets\plugins\bootstrap-colorpicker\css\bootstrap-colorpicker.css" />
+    <Content Include="Assets\plugins\bootstrap-colorpicker\css\bootstrap-colorpicker.min.css" />
+    <Content Include="Assets\plugins\bootstrap-colorpicker\img\bootstrap-colorpicker\alpha-horizontal.png" />
+    <Content Include="Assets\plugins\bootstrap-colorpicker\img\bootstrap-colorpicker\alpha.png" />
+    <Content Include="Assets\plugins\bootstrap-colorpicker\img\bootstrap-colorpicker\hue-horizontal.png" />
+    <Content Include="Assets\plugins\bootstrap-colorpicker\img\bootstrap-colorpicker\hue.png" />
+    <Content Include="Assets\plugins\bootstrap-colorpicker\img\bootstrap-colorpicker\saturation.png" />
+    <Content Include="Assets\plugins\bootstrap-colorpicker\js\bootstrap-colorpicker.js" />
+    <Content Include="Assets\plugins\bootstrap-colorpicker\js\bootstrap-colorpicker.min.js" />
+    <Content Include="Assets\plugins\bootstrap-datepicker\css\bootstrap-datepicker.min.css" />
+    <Content Include="Assets\plugins\bootstrap-datepicker\js\bootstrap-datepicker.min.js" />
+    <Content Include="Assets\plugins\bootstrap-maxlength\bootstrap-maxlength.js" />
+    <Content Include="Assets\plugins\bootstrap-maxlength\bootstrap-maxlength.min.js" />
+    <Content Include="Assets\plugins\bootstrap-maxlength\src\bootstrap-maxlength.js" />
+    <Content Include="Assets\plugins\bootstrap-sweetalert\sweet-alert.css" />
+    <Content Include="Assets\plugins\bootstrap-sweetalert\sweet-alert.min.js" />
+    <Content Include="Assets\plugins\bootstrap-sweetalert\thumbs-up.jpg" />
+    <Content Include="Assets\plugins\bootstrap-touchspin\css\jquery.bootstrap-touchspin.min.css" />
+    <Content Include="Assets\plugins\bootstrap-touchspin\js\jquery.bootstrap-touchspin.min.js" />
+    <Content Include="Assets\plugins\bootstrap-wysihtml5\bootstrap-wysihtml5.css" />
+    <Content Include="Assets\plugins\bootstrap-wysihtml5\bootstrap-wysihtml5.js" />
+    <Content Include="Assets\plugins\bootstrap-wysihtml5\wysihtml5-0.3.0.js" />
+    <Content Include="Assets\plugins\bootstrap-wysihtml5\wysiwyg-color.css" />
+    <Content Include="Assets\plugins\chart.js\chart.min.js" />
+    <Content Include="Assets\plugins\datatables\buttons.bootstrap.min.css" />
+    <Content Include="Assets\plugins\datatables\buttons.bootstrap.min.js" />
+    <Content Include="Assets\plugins\datatables\buttons.html5.min.js" />
+    <Content Include="Assets\plugins\datatables\buttons.print.min.js" />
+    <Content Include="Assets\plugins\datatables\dataTables.bootstrap.js" />
+    <Content Include="Assets\plugins\datatables\dataTables.bootstrap.min.css" />
+    <Content Include="Assets\plugins\datatables\dataTables.buttons.min.js" />
+    <Content Include="Assets\plugins\datatables\dataTables.colVis.css" />
+    <Content Include="Assets\plugins\datatables\dataTables.colVis.js" />
+    <Content Include="Assets\plugins\datatables\dataTables.fixedColumns.min.js" />
+    <Content Include="Assets\plugins\datatables\dataTables.fixedHeader.min.js" />
+    <Content Include="Assets\plugins\datatables\dataTables.keyTable.min.js" />
+    <Content Include="Assets\plugins\datatables\dataTables.responsive.min.js" />
+    <Content Include="Assets\plugins\datatables\dataTables.scroller.min.js" />
+    <Content Include="Assets\plugins\datatables\fixedColumns.dataTables.min.css" />
+    <Content Include="Assets\plugins\datatables\fixedHeader.bootstrap.min.css" />
+    <Content Include="Assets\plugins\datatables\jquery.dataTables.min.css" />
+    <Content Include="Assets\plugins\datatables\jquery.dataTables.min.js" />
+    <Content Include="Assets\plugins\datatables\jszip.min.js" />
+    <Content Include="Assets\plugins\datatables\pdfmake.min.js" />
+    <Content Include="Assets\plugins\datatables\responsive.bootstrap.min.css" />
+    <Content Include="Assets\plugins\datatables\responsive.bootstrap.min.js" />
+    <Content Include="Assets\plugins\datatables\scroller.bootstrap.min.css" />
+    <Content Include="Assets\plugins\datatables\vfs_fonts.js" />
+    <Content Include="Assets\plugins\dropzone\dist\basic.css" />
+    <Content Include="Assets\plugins\dropzone\dist\dropzone-amd-module.js" />
+    <Content Include="Assets\plugins\dropzone\dist\dropzone.css" />
+    <Content Include="Assets\plugins\dropzone\dist\dropzone.js" />
+    <Content Include="Assets\plugins\dropzone\dist\min\basic.min.css" />
+    <Content Include="Assets\plugins\dropzone\dist\min\dropzone-amd-module.min.js" />
+    <Content Include="Assets\plugins\dropzone\dist\min\dropzone.min.css" />
+    <Content Include="Assets\plugins\dropzone\dist\min\dropzone.min.js" />
+    <Content Include="Assets\plugins\flatpickr\flatpickr-monthly.css" />
+    <Content Include="Assets\plugins\flatpickr\flatpickr-monthly.js" />
+    <Content Include="Assets\plugins\flatpickr\flatpickr.min.css" />
+    <Content Include="Assets\plugins\flatpickr\flatpickr.min.js" />
+    <Content Include="Assets\plugins\flot-chart\jquery.flot.crosshair.js" />
+    <Content Include="Assets\plugins\flot-chart\jquery.flot.min.js" />
+    <Content Include="Assets\plugins\flot-chart\jquery.flot.orderBars.min.js" />
+    <Content Include="Assets\plugins\flot-chart\jquery.flot.pie.js" />
+    <Content Include="Assets\plugins\flot-chart\jquery.flot.resize.js" />
+    <Content Include="Assets\plugins\flot-chart\jquery.flot.selection.js" />
+    <Content Include="Assets\plugins\flot-chart\jquery.flot.stack.js" />
+    <Content Include="Assets\plugins\flot-chart\jquery.flot.time.js" />
+    <Content Include="Assets\plugins\flot-chart\jquery.flot.tooltip.min.js" />
+    <Content Include="Assets\plugins\fullcalendar\css\fullcalendar.min.css" />
+    <Content Include="Assets\plugins\fullcalendar\js\fullcalendar.min.js" />
+    <Content Include="Assets\plugins\gmaps\gmaps.js" />
+    <Content Include="Assets\plugins\gmaps\gmaps.min.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.controls.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.core.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.events.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.geofences.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.geometry.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.layers.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.map_types.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.markers.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.native_extensions.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.overlays.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.routes.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.static.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.streetview.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.styles.js" />
+    <Content Include="Assets\plugins\gmaps\lib\gmaps.utils.js" />
+    <Content Include="Assets\plugins\jquery-knob\excanvas.js" />
+    <Content Include="Assets\plugins\jquery-knob\jquery.knob.js" />
+    <Content Include="Assets\plugins\jquery-sparkline\jquery.sparkline.min.js" />
+    <Content Include="Assets\plugins\jquery-ui\jquery-ui.min.css" />
+    <Content Include="Assets\plugins\jquery-ui\jquery-ui.min.js" />
+    <Content Include="Assets\plugins\jstree\jstree.js" />
+    <Content Include="Assets\plugins\jstree\jstree.min.js" />
+    <Content Include="Assets\plugins\jstree\themes\default-dark\32px.png" />
+    <Content Include="Assets\plugins\jstree\themes\default-dark\40px.png" />
+    <Content Include="Assets\plugins\jstree\themes\default-dark\style.css" />
+    <Content Include="Assets\plugins\jstree\themes\default-dark\style.min.css" />
+    <Content Include="Assets\plugins\jstree\themes\default-dark\throbber.gif" />
+    <Content Include="Assets\plugins\jstree\themes\default\32px-original.png" />
+    <Content Include="Assets\plugins\jstree\themes\default\32px.png" />
+    <Content Include="Assets\plugins\jstree\themes\default\40px.png" />
+    <Content Include="Assets\plugins\jstree\themes\default\style.css" />
+    <Content Include="Assets\plugins\jstree\themes\default\style.min.css" />
+    <Content Include="Assets\plugins\jstree\themes\default\throbber.gif" />
+    <Content Include="Assets\plugins\jvectormap\gdp-data.js" />
+    <Content Include="Assets\plugins\jvectormap\jquery-jvectormap-2.0.2.css" />
+    <Content Include="Assets\plugins\jvectormap\jquery-jvectormap-2.0.2.min.js" />
+    <Content Include="Assets\plugins\jvectormap\jquery-jvectormap-europe-mill-en.js" />
+    <Content Include="Assets\plugins\jvectormap\jquery-jvectormap-uk-mill-en.js" />
+    <Content Include="Assets\plugins\jvectormap\jquery-jvectormap-us-aea-en.js" />
+    <Content Include="Assets\plugins\jvectormap\jquery-jvectormap-us-il-chicago-mill-en.js" />
+    <Content Include="Assets\plugins\jvectormap\jquery-jvectormap-world-mill-en.js" />
+    <Content Include="Assets\plugins\moment\moment.js" />
+    <Content Include="Assets\plugins\morris\morris.css" />
+    <Content Include="Assets\plugins\morris\morris.min.js" />
+    <Content Include="Assets\plugins\parsleyjs\parsley.min.js" />
+    <Content Include="Assets\plugins\raphael\raphael-min.js" />
+    <Content Include="Assets\plugins\select2\dist\css\select2.min.css" />
+    <Content Include="Assets\plugins\select2\dist\js\select2.full.min.js" />
+    <Content Include="Assets\plugins\select2\dist\js\select2.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-ar-AR.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-ar-AR.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-bg-BG.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-bg-BG.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-ca-ES.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-ca-ES.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-cs-CZ.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-cs-CZ.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-da-DK.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-da-DK.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-de-DE.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-de-DE.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-es-ES.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-es-ES.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-es-EU.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-es-EU.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-fa-IR.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-fa-IR.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-fi-FI.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-fi-FI.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-fr-FR.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-fr-FR.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-gl-ES.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-gl-ES.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-he-IL.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-he-IL.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-hr-HR.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-hr-HR.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-hu-HU.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-hu-HU.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-id-ID.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-id-ID.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-it-IT.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-it-IT.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-ja-JP.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-ja-JP.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-ko-KR.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-ko-KR.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-lt-LT.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-lt-LT.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-lt-LV.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-lt-LV.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-nb-NO.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-nb-NO.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-nl-NL.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-nl-NL.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-pl-PL.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-pl-PL.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-pt-BR.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-pt-BR.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-pt-PT.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-pt-PT.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-ro-RO.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-ro-RO.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-ru-RU.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-ru-RU.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-sk-SK.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-sk-SK.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-sl-SI.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-sl-SI.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-sr-RS-Latin.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-sr-RS-Latin.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-sr-RS.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-sr-RS.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-sv-SE.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-sv-SE.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-th-TH.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-th-TH.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-tr-TR.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-tr-TR.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-uk-UA.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-uk-UA.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-vi-VN.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-vi-VN.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-zh-CN.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-zh-CN.min.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-zh-TW.js" />
+    <Content Include="Assets\plugins\summernote\lang\summernote-zh-TW.min.js" />
+    <Content Include="Assets\plugins\summernote\plugin\databasic\summernote-ext-databasic.css" />
+    <Content Include="Assets\plugins\summernote\plugin\databasic\summernote-ext-databasic.js" />
+    <Content Include="Assets\plugins\summernote\plugin\databasic\summernote-ext-databasic.min.css" />
+    <Content Include="Assets\plugins\summernote\plugin\databasic\summernote-ext-databasic.min.js" />
+    <Content Include="Assets\plugins\summernote\plugin\hello\summernote-ext-hello.js" />
+    <Content Include="Assets\plugins\summernote\plugin\hello\summernote-ext-hello.min.js" />
+    <Content Include="Assets\plugins\summernote\plugin\specialchars\summernote-ext-specialchars.js" />
+    <Content Include="Assets\plugins\summernote\plugin\specialchars\summernote-ext-specialchars.min.js" />
+    <Content Include="Assets\plugins\summernote\summernote.css" />
+    <Content Include="Assets\plugins\summernote\summernote.js" />
+    <Content Include="Assets\plugins\summernote\summernote.min.js" />
+    <Content Include="Assets\plugins\timepicker\bootstrap-timepicker.js" />
+    <Content Include="Assets\plugins\timepicker\bootstrap-timepicker.min.css" />
+    <Content Include="Assets\css\autocomplete.css" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Assets\fonts\fontawesome-webfont.eot" />
+    <Content Include="Assets\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Assets\fonts\fontawesome-webfont.woff" />
+    <Content Include="Assets\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Assets\fonts\FontAwesome.otf" />
+    <Content Include="Assets\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Assets\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Assets\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Assets\fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Assets\fonts\ionicons.eot" />
+    <Content Include="Assets\fonts\ionicons.ttf" />
+    <Content Include="Assets\fonts\ionicons.woff" />
+    <Content Include="Assets\fonts\materialdesignicons-webfont.eot" />
+    <Content Include="Assets\fonts\materialdesignicons-webfont.ttf" />
+    <Content Include="Assets\fonts\materialdesignicons-webfont.woff" />
+    <Content Include="Assets\fonts\materialdesignicons-webfont.woff2" />
+    <Content Include="Assets\fonts\themify.eot" />
+    <Content Include="Assets\fonts\themify.ttf" />
+    <Content Include="Assets\fonts\themify.woff" />
+    <Content Include="Assets\icons\font-awesome\fonts\fontawesome-webfont.eot" />
+    <Content Include="Assets\icons\font-awesome\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Assets\icons\font-awesome\fonts\fontawesome-webfont.woff" />
+    <Content Include="Assets\icons\font-awesome\fonts\fontawesome-webfont.woff2" />
+    <Content Include="Assets\icons\font-awesome\fonts\FontAwesome.otf" />
+    <Content Include="Assets\icons\font-awesome\less\animated.less" />
+    <Content Include="Assets\icons\font-awesome\less\bordered-pulled.less" />
+    <Content Include="Assets\icons\font-awesome\less\core.less" />
+    <Content Include="Assets\icons\font-awesome\less\fixed-width.less" />
+    <Content Include="Assets\icons\font-awesome\less\font-awesome.less" />
+    <Content Include="Assets\icons\font-awesome\less\icons.less" />
+    <Content Include="Assets\icons\font-awesome\less\larger.less" />
+    <Content Include="Assets\icons\font-awesome\less\list.less" />
+    <Content Include="Assets\icons\font-awesome\less\mixins.less" />
+    <Content Include="Assets\icons\font-awesome\less\path.less" />
+    <Content Include="Assets\icons\font-awesome\less\rotated-flipped.less" />
+    <Content Include="Assets\icons\font-awesome\less\screen-reader.less" />
+    <Content Include="Assets\icons\font-awesome\less\stacked.less" />
+    <Content Include="Assets\icons\font-awesome\less\variables.less" />
+    <Content Include="Assets\icons\ionicons\fonts\ionicons.eot" />
+    <Content Include="Assets\icons\ionicons\fonts\ionicons.ttf" />
+    <Content Include="Assets\icons\ionicons\fonts\ionicons.woff" />
+    <Content Include="Assets\icons\ionicons\less\ionicons.less" />
+    <Content Include="Assets\icons\ionicons\less\_ionicons-animation.less" />
+    <Content Include="Assets\icons\ionicons\less\_ionicons-font.less" />
+    <Content Include="Assets\icons\ionicons\less\_ionicons-icons.less" />
+    <Content Include="Assets\icons\ionicons\less\_ionicons-variables.less" />
+    <Content Include="Assets\icons\ionicons\scss\ionicons.scss" />
+    <Content Include="Assets\icons\ionicons\scss\_ionicons-animation.scss" />
+    <Content Include="Assets\icons\ionicons\scss\_ionicons-font.scss" />
+    <Content Include="Assets\icons\ionicons\scss\_ionicons-icons.scss" />
+    <Content Include="Assets\icons\ionicons\scss\_ionicons-variables.scss" />
+    <Content Include="Assets\icons\material-design\css\materialdesignicons.css.map" />
+    <Content Include="Assets\icons\material-design\css\materialdesignicons.min.css.map" />
+    <Content Include="Assets\icons\material-design\fonts\materialdesignicons-webfont.eot" />
+    <Content Include="Assets\icons\material-design\fonts\materialdesignicons-webfont.ttf" />
+    <Content Include="Assets\icons\material-design\fonts\materialdesignicons-webfont.woff" />
+    <Content Include="Assets\icons\material-design\fonts\materialdesignicons-webfont.woff2" />
+    <Content Include="Assets\icons\material-design\materialdesignicons.less" />
+    <Content Include="Assets\icons\themify-icons\fonts\themify.eot" />
+    <Content Include="Assets\icons\themify-icons\fonts\themify.ttf" />
+    <Content Include="Assets\icons\themify-icons\fonts\themify.woff" />
+    <Content Include="Assets\icons\themify-icons\themify-icons.less" />
+    <Content Include="Assets\less\elements.less" />
+    <Content Include="Assets\less\icons.less" />
+    <Content Include="Assets\less\style.less" />
+    <Content Include="Assets\less\variables.less" />
+    <Content Include="Assets\less\_components.less" />
+    <Content Include="Assets\less\_core.less" />
+    <Content Include="Assets\less\_menu.less" />
+    <Content Include="Assets\less\_pages.less" />
+    <Content Include="Assets\less\_responsive.less" />
+    <Content Include="Assets\plugins\bootstrap-colorpicker\css\bootstrap-colorpicker.css.map" />
+    <Content Include="Assets\plugins\bootstrap-colorpicker\css\bootstrap-colorpicker.min.css.map" />
+    <Content Include="Assets\plugins\datatables\json\scroller-demo.json" />
+    <Content Include="Assets\plugins\dropzone\dist\readme.md" />
+    <Content Include="Assets\plugins\gmaps\gmaps.min.js.map" />
+    <Content Include="Assets\plugins\summernote\font\summernote.eot" />
+    <Content Include="Assets\plugins\summernote\font\summernote.ttf" />
+    <Content Include="Assets\plugins\summernote\font\summernote.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-theme.css.map" />
+    <None Include="Scripts\jquery-3.4.1.intellisense.js" />
+    <Content Include="Icon.png" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.js" />
+    <Content Include="Scripts\jquery-3.4.1.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery-ui-1.12.1.js" />
+    <Content Include="Scripts\jquery-ui-1.12.1.min.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\npm.js" />
+    <None Include="Views\Auth\Login.cshtml" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\Dashboard.cshtml" />
+    <Content Include="Views\ItemCategory\ItemCategory.cshtml" />
+    <Content Include="Views\ItemCategory\ItemCategoryCreate.cshtml" />
+    <Content Include="Views\ItemCategory\ItemCategoryEdit.cshtml" />
+    <Content Include="Views\ItemSubCategory\ItemSubCategory.cshtml" />
+    <Content Include="Views\ItemSubCategory\ItemSubCategoryCreate.cshtml" />
+    <Content Include="Views\ItemSubCategory\ItemSubCategoryEdit.cshtml" />
+    <Content Include="Views\Status\Status.cshtml" />
+    <Content Include="Views\Status\StatusCreate.cshtml" />
+    <Content Include="Views\Status\StatusEdit.cshtml" />
+    <Content Include="Views\Courier\Courier.cshtml" />
+    <Content Include="Views\Courier\CourierCreate.cshtml" />
+    <Content Include="Views\Courier\CourierEdit.cshtml" />
+    <Content Include="Views\Company\Company.cshtml" />
+    <Content Include="Views\Company\CompanyCreate.cshtml" />
+    <Content Include="Views\Company\CompanyEdit.cshtml" />
+    <Content Include="Views\Users\Users.cshtml" />
+    <Content Include="Views\Users\UserCreate.cshtml" />
+    <Content Include="Views\Users\UserEdit.cshtml" />
+    <Content Include="Views\Error\Error.cshtml" />
+    <Content Include="Views\UserGroup\UserGroup.cshtml" />
+    <Content Include="Views\UserGroup\UserGroupCreate.cshtml" />
+    <Content Include="Views\UserGroup\UserGroupEdit.cshtml" />
+    <Content Include="Views\ConfigEmail\ConfigEmail.cshtml" />
+    <Content Include="Views\ConfigEmail\ConfigEmailCreate.cshtml" />
+    <Content Include="Views\ConfigEmail\ConfigEmailEdit.cshtml" />
+    <Content Include="Views\Orders\Orders.cshtml" />
+    <Content Include="Views\Report\Report.cshtml" />
+    <Content Include="Views\Orders\OrderDetail.cshtml" />
+    <Content Include="Views\Orders\OrderHistory.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Models\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.4.1.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TwinscorpEkspedisi.Data\TwinscorpEkspedisi.Data.csproj">
+      <Project>{55a2cf48-87cd-4251-87dc-fa32a92105ef}</Project>
+      <Name>TwinscorpEkspedisi.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TwinscorpEkspedisi.Models\TwinscorpEkspedisi.Models.csproj">
+      <Project>{bf7b7023-5090-48a2-8dd4-ba811e1260ca}</Project>
+      <Name>TwinscorpEkspedisi.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TwinscorpEkspedisi.Repository\TwinscorpEkspedisi.Repository.csproj">
+      <Project>{bc88d103-f6d5-4bda-9652-2738ea503416}</Project>
+      <Name>TwinscorpEkspedisi.Repository</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>64144</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44335/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

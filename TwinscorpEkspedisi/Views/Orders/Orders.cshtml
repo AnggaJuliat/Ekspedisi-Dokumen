@@ -1,0 +1,506 @@
+@model TwinscorpEkspedisi.Models.OrderModels
+
+@{
+    ViewBag.Title = "Orders";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section styles{
+    <link href="~/Assets/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/Assets/plugins/jquery-ui/jquery-ui.min.css" rel="stylesheet" type="text/css" />
+
+}
+
+<!-- Begin page -->
+<div id="wrapper">
+    <!-- Start right Content here -->
+    <div class="content-page">
+        <!-- Start content -->
+        <div class="content">
+            <div class="container">
+                <!-- Page-Title -->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="page-header-title">
+                            <h4 class="pull-left page-title">@ViewBag.Title</h4>
+                            <ol class="breadcrumb pull-right">
+                                <li><a href="#">Twinscorp Ekspedisi</a></li>
+                                <li class="active">@ViewBag.Title</li>
+                            </ol>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form class="">
+                                        <div class="form-group">
+                                            <label>Transaction Type</label>
+                                            <select class="form-control select2" name="TransactionType" id="TransactionType">
+                                                <option></option>
+                                                @foreach (var item in ViewBag.TransactionTypeList)
+                                                {
+                                                    <option value="@item.TypeCode">@item.TypeName</option>
+                                                }
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Item Category</label>
+                                            <select class="form-control select2" name="ItemCategory" id="ItemCategory">
+                                                <option></option>
+                                                @foreach (var item in ViewBag.ItemCategoryList)
+                                                {
+                                                    <option value="@item.CategoryId">@item.CategoryName</option>
+                                                }
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Sub Item Category</label>
+                                            <select id="ItemSubCategory" class="form-control select2">
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label>Item Name</label>
+                                            @Html.TextBoxFor(m => m.ItemName, null, new { @class = "form-control"})
+                                        </div>
+                                        @*<div class="form-group">
+                                                <label>Order Date</label>
+                                                @Html.TextBoxFor(m => m.CreatedDateString, null, new { @class = "form-control flatpickr-basic", placeholder = "YYYY-MM-DD", @data_enable_time = "true", autocomplete = "off" })
+                                            </div>*@
+                                        <div class="form-group">
+                                            <label>Sender</label>
+                                            <select class="form-control select2" name="Sender" id="Sender">
+                                                    <option></option>
+                                                    @foreach (var item in ViewBag.Sender)
+                                                    {
+                                                        <option value="@item.FullName">@item.FullName</option>
+                                                    }
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Email Sender</label>
+                                            @Html.TextBoxFor(m => m.EmailSender, null, new { @class = "form-control" })
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Unit Sender</label>
+                                            @Html.TextBoxFor(m => m.UnitSender, null, new { @class = "form-control" })
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Dept. Sender</label>
+                                            @Html.TextBoxFor(m => m.DepartmentSender, null, new { @class = "form-control" })
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Contact Sender</label>
+                                            @Html.TextBoxFor(m => m.HPSender, null, new { @class = "form-control", maxlength = 30 })
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Address Sender</label>
+                                            @Html.TextAreaFor(m => m.AddressSender, new { @class = "form-control", style = "height: 100px; width:500px;font-size: 1em;" })
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form action="">
+                                        <div class="form-group">
+                                            <div class="form-group">
+                                                <label>Courier</label>
+                                                @Html.HiddenFor(m => m.CourierId)
+                                                <select class="form-control select2" name="Courier" id="Courier">
+                                                    <option></option>
+                                                    @foreach (var item in ViewBag.Courier)
+                                                    {
+                                                        <option value="@item.CourierId">@item.CourierName</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Telp. Courier</label>
+                                                @Html.TextBoxFor(m => m.TelephoneCourier, null, new { @onkeyup = "removeChar(this)", @class = "form-control" })
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Reciever</label>
+                                                <select class="form-control select2" name="Receiver" id="Receiver">
+                                                        <option></option>
+                                                        @foreach (var item in ViewBag.Receiver)
+                                                        {
+                                                            <option value="@item.FullName">@item.FullName</option>
+                                                        }
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Email Reciever</label>
+                                                @Html.TextBoxFor(m => m.EmailReceiver, null, new { @onkeyup = "removeTag(this)", @class = "form-control", style = "font-size: 1em;", maxlength = 50 })
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Unit Receiver</label>
+                                                @Html.TextBoxFor(m => m.UnitReceiver, null, new { @onkeyup = "removeTag(this)", @class = "form-control", style = "font-size: 1em;", maxlength = 100 })
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Dept.Receiver</label>
+                                                @Html.TextBoxFor(m => m.DepartmentReceiver, null, new { @onkeyup = "removeTag(this)", @class = "form-control", style = "font-size: 1em;", maxlength = 100 })
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Telp. Receiver</label>
+                                                @Html.TextBoxFor(m => m.HPReceiver, null, new { @onkeyup = "removeChar(this)", @class = "form-control", style = "font-size: 1em;", maxlength = 30 })
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label>Address Receiver</label>
+                                                @Html.TextAreaFor(m => m.AddressReceiver, new { @onkeyup = "removeTag(this)", @class = "form-control", style = "height: 115px; width:500px;font-size: 1em;" })
+                                            </div>
+                                            <div class="form-group">
+                                                <label>City Receiver</label>
+                                                <select class="form-control select2" name="City" id="City">
+                                                    <option></option>
+                                                    @foreach (var item in ViewBag.CityList)
+                                                    {
+                                                        <option value="@item.Name">@item.Name </option>
+                                                    }
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Status</label>
+                                                @Html.HiddenFor(x => x.StatusCode)
+                                                @Html.TextBoxFor(x => x.StatusName, null, new { @onkeyup = "removeTag(this)", @class = "form-control", style = "font-size: 1em;" })
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Remark</label>
+                                                @Html.TextAreaFor(m => m.Remarks, new { @onkeyup = "removeTag(this)", @class = "form-control", style = "height: 100px; width:500px;font-size: 1em;" })
+                                            </div>
+                                            <div class="form-group m-b-0">
+                                                <div class="text-right">
+                                                    <button id="submitButton" type="submit" class="btn btn-primary waves-effect waves-light" onclick="">
+                                                        <i class="fa fa-save"></i>&nbsp; Submit
+                                                    </button>
+                                                    <button type="reset" class="btn btn-default waves-effect m-l-5" onclick="ClearAll()">
+                                                        <i class="fa fa-remove"></i>&nbsp; Clear
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- container -->
+        </div> <!-- content -->
+    </div>
+    <!-- End Right content here -->
+</div>
+<!-- END wrapper -->
+
+@section scripts{
+
+    <script src="~/Assets/select2/dist/js/select2.full.min.js"></script>
+    <script src="~/Assets/select2/dist/js/select2.min.js"></script>
+
+    <script src="~/Assets/plugins/jquery-ui/jquery-ui.min.js"></script>
+
+    <!-- Sweet-Alert  -->
+    <script src="~/Assets/plugins/bootstrap-sweetalert/sweet-alert.min.js"></script>
+    <script src="~/Assets/pages/sweet-alert.init.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.flatpickr-basic').flatpickr({
+                enableTime: true,
+                dateFormat: "Y-m-d H:i"
+            });
+
+            $(".select2").select2({
+                placeholder: "Please Select",
+                width: '100%'
+            });
+
+            document.getElementById("EmailSender").readOnly = true;
+            $("#EmailSender").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+            document.getElementById("UnitSender").readOnly = true;
+            $("#UnitSender").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+            document.getElementById("DepartmentSender").readOnly = true;
+            $("#DepartmentSender").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+            document.getElementById("HPSender").readOnly = true;
+            $("#HPSender").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+            document.getElementById("AddressSender").readOnly = true;
+            $("#AddressSender").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+
+            document.getElementById("EmailReceiver").readOnly = true;
+            $("#EmailReceiver").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+            document.getElementById("UnitReceiver").readOnly = true;
+            $("#UnitReceiver").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+            document.getElementById("DepartmentReceiver").readOnly = true;
+            $("#DepartmentReceiver").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+            document.getElementById("HPReceiver").readOnly = true;
+            $("#HPReceiver").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+            document.getElementById("AddressReceiver").readOnly = true;
+            $("#AddressReceiver").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+
+            document.getElementById("StatusName").readOnly = true;
+            $("#StatusName").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+
+            document.getElementById("TelephoneCourier").readOnly = true;
+            $("#TelephoneCourier").css('background-color', '#DEDEDE'); //READ ONLY RR NO
+
+            $("#ItemCategory").on("change", function () {
+                OnChangeItemCategory();
+            });
+
+            $("#Courier").on("change", function () {
+                OnChangeCourier();
+            });
+
+            $("#Receiver").on("change", function () {
+                OnChangeReceiver();
+            });
+
+            $("#Sender").on("change", function () {
+                OnChangeSender();
+            });
+
+        });
+
+        function removeTag(input) {
+            var tag = /['<>{}*|&"]/gi;
+            input.value = input.value.replace(tag, "");
+        }
+
+        function removeChar(input) {
+            var tag = /[^0-9]/gi;
+            input.value = input.value.replace(tag, "");
+        }
+
+        function OnChangeItemCategory() {
+            var selectedCategoryId = $("#ItemCategory").val();
+
+            $.post('@Url.Action("OnchangeItemSubCategory", "ItemSubCategory")?CategoryId=' + selectedCategoryId,
+                function (data) {
+                    if (data.successget === true) {
+                       var itemSubCategory = $("#ItemSubCategory");
+                       itemSubCategory.empty();
+
+                        $.each(data.courierOptions, function (
+						, option) {
+                            itemSubCategory.append($('<option>', {
+                            value: option.Value,
+                                text: option.Text
+                            }));
+                        });
+
+                        itemSubCategory.select2();
+
+                    } else {
+
+                        alert(data.errorMessage);
+
+                }
+            }, 'json');
+        }
+
+        function OnChangeCourier() {
+
+            var CourierId = $("#Courier").val();
+
+            $.post('@Url.Action("OnChangeCourier","Courier")?CourierId=' + CourierId,
+                 function (data) {
+                     if (data.successget == true) {
+                            $("#TelephoneCourier").val(data.Telephone);
+                     }
+            }, 'json');
+
+        }
+
+        function OnChangeSender() {
+            var id = $("#Sender").val();
+
+            $.post('@Url.Action("OnChangeUser", "Users")?FullName='+ id,
+                function (data) {
+                    if (data.successget == true) {
+                        var user = data.User[0];
+
+                        $("#EmailSender").val(user.Email);
+                        $("#UnitSender").val(user.Division);
+                        $("#DepartmentSender").val(user.Department);
+                        $("#HPSender").val(user.Telephone);
+                        $("#AddressSender").val(user.Address);
+                    }
+                }, 'json');
+        }
+
+        function OnChangeReceiver() {
+            var id = $("#Receiver").val();
+
+            $.post('@Url.Action("OnchangeUser","Users")?FullName=' + id,
+                function (data) {
+                    if (data.successget == true) {
+                        var user = data.User[0];
+
+                        $("#EmailReceiver").val(user.Email);
+                        $("#UnitReceiver").val(user.Division);
+                        $("#DepartmentReceiver").val(data.Department);
+                        $("#HPReceiver").val(user.Telephone);
+                        $("#AddressReceiver").val(user.Address);
+                    }
+                }, 'json');
+        }
+
+        function ClearAll() {
+
+            $("#ItemCategory").val(null).trigger('change');
+            $("#TransactionType").val(null).trigger('change');
+            $("#ItemSubCategory").val(null).trigger('change');
+            $("#Sender").val(null).trigger('change');
+            $("#EmailSender").val("");
+            $("#UnitSender").val("");
+            $("#DepartmentSender").val("");
+            $("#AddressSender").val("");
+            $("#HPSender").val("");
+            $("#Courier").val(null).trigger('change');
+            $("#TelephoneCourier").val("");
+            $("#Receiver").val(null).trigger('change');
+            $("#EmailReceiver").val("");
+            $("#UnitReceiver").val("");
+            $("#DepartmentReceiver").val("");
+            $("#AddressReceiver").val("");
+            $("#HPReceiver").val("");
+            $("#AdminMailingRoom").val("");
+            $("#ItemName").val("");
+            $("#CreatedDateString").val("");
+            $("#Remarks").val("");
+            $("#City").val(null).trigger('change');
+        }
+
+        function Validation() {
+            var result = true;
+
+            if ($('#CourierId').val() == "" || $('#CourierId').val() == "00000000-0000-0000-0000-000000000000") {
+                $(".container #CourierId_validationMessage").text("Courier doesn't exist !");
+                $(".container #CourierId_validationMessage").show();
+                $('#Courier').css('border-color', 'red');
+
+                result = false;
+
+            } else {
+                $('#Courier').css('border-color', '#C0C0C0');
+                $(".container #CourierId_validationMessage").hide();
+            }
+
+            if ($('#CreatedDateString').val() == "") {
+                $(".container #CreatedDateString_validationMessage").text("Order Date is Required !");
+                $(".container #CreatedDateString_validationMessage").show();
+                $('#CreatedDateString').css('border-color', 'red');
+                result = false;
+
+            } else {
+                $('#CreatedDateString').css('border-color', '#C0C0C0');
+                $(".container #CreatedDateString_validationMessage").hide();
+            }
+
+            if (!/^[0-9]+$/.test($('#TelephoneCourier').val())) {
+                $(".container #TelephoneCourier_validationMessage").text("Please only enter numeric characters only for telephone! (Allowed input:0-9)");
+                $(".container #TelephoneCourier_validationMessage").show();
+                $('#TelephoneCourier').css('border-color', 'red');
+                result = false;
+            } else {
+                $('#TelephoneCourier').css('border-color', '#C0C0C0');
+                $(".container #TelephoneCourier_validationMessage").hide();
+            }
+
+            //    if (!/^[0-9]+$/.test($('#HPReceiver').val())) {
+            //        $(".container #HPReceiver_validationMessage").text("Please only enter numeric characters only for telephone! (Allowed input:0-9)");
+            //        $(".container #HPReceiver_validationMessage").show();
+            //        $('#HPReceiver').css('border-color', 'red');
+            //    } else {
+            //        $('#HPReceiver').css('border-color', '#C0C0C0');
+            //        $(".container #HPReceiver_validationMessage").hide();
+            //    }
+
+            //    if (!/^[0-9]+$/.test($('#HPSender').val())) {
+            //        $(".container #HPSender_validationMessage").text("Please only enter numeric characters only for telephone! (Allowed input:0-9)");
+            //        $(".container #HPSender_validationMessage").show();
+            //        $('#HPSender').css('border-color', 'red');
+            //    } else {
+            //        $('#HPSender').css('border-color', '#C0C0C0');
+            //        $(".container #HPSender_validationMessage").hide();
+            //    }
+
+            return result;
+        }
+
+        $('#submitButton').click(function (e) {
+            e.preventDefault();
+
+            var TransactionType = $("#TransactionType").val();
+            var CategoryId = $("#ItemCategory").val();
+            var SubCategoryId = $("#ItemSubCategory").val();
+            var Sender = $("#Sender").val();
+            var CourierId = $("#Courier").val();
+            var Receiver = $("#Receiver").val();
+            var AdminMailingRoom = "";
+            var ItemName = $("#ItemName").val();
+            var Remarks = $("#Remarks").val();
+            var OrderDate = $("#CreatedDateString").val();
+            var StatusCode = $("#StatusCode").val();
+            var TrackingNo = $("#TrackingNo").val();
+
+            var EmailSender = $("#EmailSender").val();
+            var UnitSender = $("#UnitSender").val();
+            var DepartmentSender = $("#DepartmentSender").val(); //READ ONLY RR NO
+            var AddressSender = $("#AddressSender").val();
+            var HPSender = $("#HPSender").val();
+
+            var EmailReceiver = $("#EmailReceiver").val()
+            var UnitReceiver = $("#UnitReceiver").val();
+            var DepartmentReceiver = $("#DepartmentReceiver").val();
+            var AddressReceiver = $("#AddressReceiver").val();
+            var HPReceiver = $("#HPReceiver").val();
+            var CityReceiver = $("#City").val();
+
+            var param = {
+                "TrackingNo": TrackingNo, "TransactionType": TransactionType,
+                "CategoryId": CategoryId, "SubCategoryId": SubCategoryId, "Sender": Sender,
+                "CourierId": CourierId, "Receiver": Receiver, "AdminMailingRoom": AdminMailingRoom,
+                "ItemName": ItemName, "Remarks": Remarks, "OrderDate": OrderDate, "StatusCode": StatusCode,
+                "EmailSender": EmailSender, "UnitSender": UnitSender, "DepartmentSender": DepartmentSender,
+                "AddressSender": AddressSender, "HPSender": HPSender, "EmailReceiver": EmailReceiver,
+                "UnitReceiver": UnitReceiver, "DepartmentReceiver": DepartmentReceiver, "AddressReceiver": AddressReceiver,
+                "HPReceiver": HPReceiver, "City": CityReceiver
+            };
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("Create","Orders")',
+                data: param,
+                dataType: 'json',
+                success: function (data) {
+                    if (data.successinsert) {
+                    swal("Good job!", "Success! Your data has been successfully saved.", "success");
+                    setTimeout(function () {
+                        window.location.href = '@Url.Action("Dashboard", "Home")';
+                    }, 3000);
+                    } else {
+                        swal("Error", data.Remark, "error");
+                    }
+                }, error: function (error) {
+                    swal("Error", "An error occurred while saving the data.", "error");
+                }
+            });
+        });
+
+    </script>
+}
+
+
+
+
+
+
+

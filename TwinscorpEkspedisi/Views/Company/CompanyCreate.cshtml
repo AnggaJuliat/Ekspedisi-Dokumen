@@ -1,0 +1,137 @@
+@model TwinscorpEkspedisi.Models.CompanyModels
+
+@{
+    ViewBag.Title = "Add Company";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section styles{
+    <style type="text/css">
+        .form-control {
+            text-transform: uppercase;
+        }
+    </style>
+
+}
+
+<div id="wrapper">
+    <!-- Start right Content here -->
+    <div class="content-page">
+        <!-- Start content -->
+        <div class="content">
+            <div class="container">
+                <!-- Page-Title -->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="page-header-title">
+                            <h4 class="pull-left page-title">@ViewBag.Title</h4>
+                            <ol class="breadcrumb pull-right">
+                                <li><a href="#">Twinscorp Ekspedisi</a></li>
+                                <li class="active">@ViewBag.Title</li>
+                            </ol>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <div class="row">
+                            @*@using (Html.BeginForm("CompanyCreate", "Company", FormMethod.Post, new { @class = "form-horizontal" }))
+                                {*@
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form class="">
+                                        <div class="form-group">
+                                            <label>Company Name</label>
+                                            @Html.TextBoxFor(m => m.Company_Name, null, new { @class = "form-control", @onkeyup = "removeTag(this)" })
+                                            @Html.ValidationMessageFor(model => model.Company_Name, "", new { @class = "text-danger" })
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form action="">
+                                        <div class="form-group">
+                                            <div class="form-group">
+                                                <label> </label>
+                                                <div>
+                                                    @Html.CheckBoxFor(m => m.IsActive, new { style = "width: 17px; height: 17px;" })
+                                                    <label>Is Active</label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group m-b-0">
+                                                <div class="text-right">
+                                                    <button id="submitButton" type="submit" class="btn btn-primary waves-effect waves-light" onclick="">
+                                                        <i class="fa fa-save"></i>&nbsp; Submit
+                                                    </button>
+                                                    <a href="@Url.Action("Company", "Company")" class="btn btn-dark waves-effect m-l-5"><i class="fa fa-mail-reply "></i>&nbsp; Back</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            @*}*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+
+    <!-- Sweet-Alert  -->
+    <script src="~/Assets/plugins/bootstrap-sweetalert/sweet-alert.min.js"></script>
+    <script src="~/Assets/pages/sweet-alert.init.js"></script>
+
+    <script type="text/javascript">
+
+        function removeTag(input) {
+            var tag = /[<>{}]/i;
+            input.value = input.value.replace(tag, "");
+        }
+
+         $('#submitButton').click(function (e) {
+            e.preventDefault();
+            if ($("#Company_Name").val() === "") {
+                swal("Warning", "Please fill in Company Name Field !", "warning");
+            }
+            else {
+                var CompanyName = $("#Company_Name").val();
+                var IsActive = $("#IsActive").prop("checked");
+
+                var param = {
+                    "Company_Name": CompanyName,
+                    "IsActive": IsActive
+                };
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("CreateCompany","Company")',
+                    data: param,
+                    dataType: 'json',
+                    success: function (data) {
+                        if (data.successinsert) {
+                            swal("Good job!", "Success! Your data has been successfully saved.", "success")
+                            setTimeout(function () {
+                               window.location.href = '@Url.Action("Company", "Company")';
+                            }, 3000);
+                        } else {
+                            swal("Error", data.Remark, "error");
+                        }
+
+                    },
+                    error: function (error) {
+                        swal("Error", "An error occurred while saving the data.", "error");
+                    }
+                });
+            }
+         });
+
+    </script>
+}
+
+
+

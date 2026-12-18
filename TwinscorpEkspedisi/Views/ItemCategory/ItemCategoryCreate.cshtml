@@ -1,0 +1,236 @@
+@model TwinscorpEkspedisi.Models.ItemCategoryModels
+
+@{
+    ViewBag.Title = "Add Item Category";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section styles{
+    <link href="~/Assets/plugins/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/Assets/plugins/jquery-ui/jquery-ui.min.css" rel="stylesheet" type="text/css" />
+}
+
+<div id="wrapper">
+    <!-- Start right Content here -->
+
+    <div class="content-page">
+        <!-- Start content -->
+        <div class="content">
+            <div class="container">
+                <!-- Page-Title -->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="page-header-title">
+                            <h4 class="pull-left page-title">@ViewBag.Title</h4>
+                            <ol class="breadcrumb pull-right">
+                                <li><a href="#">Twinscorp Ekspedisi</a></li>
+                                <li class="active">@ViewBag.Title</li>
+                            </ol>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form class="">
+
+                                        <div class="form-group">
+                                            <label>Category Name</label>
+                                            @Html.TextBoxFor(m => m.CategoryName, null, new { @class = "form-control", @onkeyup = "removeTag(this)" })
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Company</label>
+                                            <select class="form-control select2" name="Company" id="Company">
+                                                <option></option>
+                                                @foreach (var item in ViewBag.CompanyList)
+                                                {
+                                                    <option value="@item.Company_Id">@item.Company_Name</option>
+                                                }
+                                            </select>
+
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Category Name</label>
+                                            @Html.TextBoxFor(m => m.CategoryName, null, new { @class = "form-control", @onkeyup = "removeTag(this)" })
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form action="">
+                                        <div class="form-group">
+                                            <div class="form-group">
+                                                <label>Item Description</label>
+                                                @Html.TextBoxFor(m => m.CategoryDesc, null, new { @class = "form-control", @onkeyup = "removeTag(this)", @required = "required" })
+                                            </div>
+                                            <div class="form-group">
+                                                <label> </label>
+                                                <div>
+                                                    @Html.CheckBoxFor(m => m.IsActive, new { style = "width: 17px; height: 17px;" })
+                                                    <label>Is Active</label>
+                                                </div>
+
+                                            </div>
+                                            <div class="form-group m-b-0">
+                                                <div class="text-right">
+                                                    <button type="submit" id="submitButton" class="btn btn-primary waves-effect waves-light" onclick="">
+                                                        <i class="fa fa-save"></i>&nbsp; Submit
+                                                    </button>
+                                                    <a href="@Url.Action("ItemCategory", "ItemCategory")" class="btn btn-dark waves-effect m-l-5"><i class="fa fa-mail-reply "></i>&nbsp; Back</a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script src="~/Assets/plugins/select2/dist/js/select2.full.min.js"></script>
+    <script src="~/Assets/plugins/select2/dist/js/select2.min.js"></script>
+
+    <!-- Sweet-Alert  -->
+    <script src="~/Assets/plugins/bootstrap-sweetalert/sweet-alert.min.js"></script>
+    <script src="~/Assets/pages/sweet-alert.init.js"></script>
+
+    <script src="~/Assets/plugins/jquery-ui/jquery-ui.min.js"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $(".select2").select2({ placeholder: "Please Select" });
+
+        });
+
+        function removeTag(input) {
+            var tag = /[<>{}]/i;
+            input.value = input.value.replace(tag, "");
+        }
+
+        $('#submitButton').click(function (e) {
+            e.preventDefault();
+            if ($("#CategoryName").val() === "") {
+                swal("Warning", "Please fill in Category Name Field !", "warning");
+            }
+            else if ($("#CategoryDesc").val() === "") {
+                swal("Warning", "Please fill in Category Description Field !", "warning");
+            }
+            else if ($("#Company").val() === "") {
+                swal("Warning", "Please choose Company you desire !", "warning");
+            }
+            else {
+
+                var CompanyId = $("#Company").val();
+                var CategoryName = $("#CategoryName").val();
+                var CategoryDesc = $("#CategoryDesc").val();
+                var IsActive = $("#IsActive").prop("checked");
+                var param = {
+                    "CompanyId": CompanyId,
+                    "CategoryName": CategoryName,
+                    "CategoryDesc": CategoryDesc,
+                    "IsActive": IsActive
+                };
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("CreateItemCategory","ItemCategory")',
+                    data: param,
+                    dataType: 'json',
+                    success: function (data) {
+                        if (data.successinsert) {
+                            swal("Good job!", "Success! Your data has been successfully saved.", "success");
+                            setTimeout(function () {
+                                window.location.href = '@Url.Action("ItemCategory", "ItemCategory")';
+                            }, 4000);
+
+                        } else {
+                            swal("Error", data.Remark, "error");
+                        }
+                    },
+                    error: function (error) {
+                        swal("Error", "An error occurred while saving the data.", "error");
+                    }
+                });
+            }
+        });
+
+        function ClearCategoryCreate() {
+            $("#CategoryName").val("");
+            $("#CategoryDesc").val("");
+
+            $("#Company").val(null).trigger("change");
+            $("#IsActive").prop("checked", false);
+            $("#IsActive").val(false);
+        }
+
+        $(function() {
+    $("#CategoryName").autocomplete({
+      source: function(request, response) {
+        // Ubah URL sesuai dengan URL Anda
+        $.ajax({
+          url: '@Url.Action("SearchEmployee", "Sales")',
+          dataType: "json",
+          data: {
+            term: request.term
+          },
+          success: function(data) {
+            response(data);
+          }
+        });
+      },
+      select: function(event, ui) {
+        $("#employee_id").val(ui.item.employeeid);
+        $("#mobile_number").val(ui.item.phone);
+        $("#email_address").val(ui.item.email);
+        $("#unit_name").val(ui.item.comp);
+        $("#directorat_name").val(ui.item.dir);
+        $("#division").val(ui.item.div);
+        $("#department").val(ui.item.dep);
+        $("#job_title").val(ui.item.job);
+
+        $.ajax({
+          cache: false,
+          type: "POST",
+          url: "@(Url.Action("GetItemDetails", "Sales"))",
+          data: {
+            "supervisorid": ui.item.supervisorId
+          },
+          success: function(data) {
+            $("#supervisor_id").val(data.employeeid);
+            $("#supervisor_name").val(data.name);
+            $("#supervisor_phone").val(data.phone);
+            $("#supervisor_email").val(data.email);
+            $("#supervisor_company").val(data.comp);
+            $("#supervisor_directorat").val(data.dir);
+            $("#supervisor_division").val(data.div);
+            $("#supervisor_department").val(data.dep);
+            $("#supervisor_job").val(data.job);
+          }
+        });
+      },
+      minLength: 3
+    }).data("ui-autocomplete")._renderItem = function(ul, item) {
+      var content = '<a>' + item.label + ' | ' + item.comp + '</a>';
+      return $("<li></li>")
+        .data("item.autocomplete", item)
+        .append(content)
+        .appendTo(ul);
+    };
+  });
+    </script>
+}
+
+

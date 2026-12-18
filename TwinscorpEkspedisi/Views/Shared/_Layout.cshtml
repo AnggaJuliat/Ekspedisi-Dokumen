@@ -1,0 +1,220 @@
+@using TwinscorpEkspedisi.Models;
+@using TwinscorpEkspedisi.Repository;
+@using TwinscorpEkspedisi.Data;
+@using Microsoft.AspNet.Identity;
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Twinscorp Ekspedisi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta content="Twinscorp Ekspedisi" name="description" />
+    <meta content="ThemeDesign" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <link rel="shortcut icon" href="~/Assets/images/favicon-128.png">
+
+    <!-- DataTables -->
+    <link href="~/Assets/plugins/datatables/jquery.dataTables.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Assets/plugins/datatables/buttons.bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Assets/plugins/datatables/fixedHeader.bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Assets/plugins/datatables/responsive.bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Assets/plugins/datatables/dataTables.bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Assets/plugins/datatables/scroller.bootstrap.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Summernote css -->
+    <link href="~/Assets/plugins/summernote/summernote.css" rel="stylesheet" />
+
+    <link href="~/Assets/plugins/flatpickr/flatpickr.min.css" rel="stylesheet">
+    <link href="~/Assets/plugins/flatpickr/flatpickr-monthly.css" rel="stylesheet">
+
+    <link href="~/Assets/plugins/bootstrap-sweetalert/sweet-alert.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/Assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="~/Assets/css/icons.css" rel="stylesheet" type="text/css">
+    <link href="~/Assets/css/style.css" rel="stylesheet" type="text/css">
+
+    @RenderSection("styles", required: false)
+</head>
+<body class="fixed-left">
+    <div id="wrapper">
+        <!-- Top Bar Start -->
+        <div class="topbar">
+            <!-- LOGO -->
+            <div class="topbar-left">
+                <div class="text-center">
+                    <a href="index.html" class="logo"><img src="~/Assets/images/Logo-Ekspedisi.png" height="50"></a>
+                    <a href="index.html" class="logo-sm"><img src="~/Assets/images/favicon-128.png" height="36"></a>
+                </div>
+            </div>
+            <!-- Button mobile view to collapse sidebar menu -->
+            <div class="navbar navbar-default" role="navigation">
+                <div class="container">
+                    <div class="">
+                        <div class="pull-left">
+                            <button type="button" class="button-menu-mobile open-left waves-effect waves-light">
+                                <i class="ion-navicon"></i>
+                            </button>
+                            <span class="clearfix"></span>
+                        </div>
+
+
+                        <ul class="nav navbar-nav navbar-right pull-right">
+                            <li>
+                                <a href="#">@Html.Label("Hello " + Session["fullname"].ToString() + "!", new { style = "display:block; color:black;font-size:14px;" })</a>
+                            </li>
+                            <li class="hidden-xs">
+                                <a href="#" id="btn-fullscreen" class="waves-effect waves-light"><i class="fa fa-crosshairs"></i></a>
+                            </li>
+                            <li class="dropdown">
+                                <a href="" class="dropdown-toggle profile waves-effect waves-light" data-toggle="dropdown" aria-expanded="true"><img src="~/Assets/images/users/user-512.png" alt="user-img" class="img-circle"> </a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="javascript:void(0)"> Profile</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="@Url.Action("Logout", "Auth")" onclick=""> Logout</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <!--/.nav-collapse -->
+                </div>
+            </div>
+        </div>
+        <!-- Top Bar End -->
+        <!-- ========== Left Sidebar Start ========== -->
+
+        <div class="left side-menu">
+            <div class="sidebar-inner slimscrollleft">
+
+                <!--- Divider -->
+                <div id="sidebar-menu">
+                    @{
+                        IUserGroupRepository service = new UserGroupRepository();
+                        List<UserAccessModels> userAccessParent = new List<UserAccessModels>();
+                        List<UserAccessModels> userAccessChild = new List<UserAccessModels>();
+
+                        Guid UserGroupId = Guid.Parse(Session["UserGroupId"].ToString());
+                        userAccessParent = service.GetUserAccessForMenuAll(UserGroupId).Where(x => x.IsParent == true).ToList();
+                        userAccessChild = service.GetUserAccessForMenuAll(UserGroupId).Where(x => x.IsParent == false).ToList();
+                    }
+                    <ul>
+                        @foreach (var Obj in userAccessParent)
+                        {
+                            var userAccesChild1 = userAccessChild.Where(x => x.ParentMenuId == Obj.MenuId);
+                            if (userAccesChild1.Count() == 0)
+                            {
+                                <li>
+                                    <a href="@Url.Action(Obj.LinkAction, Obj.Controller)" class="waves-effect"><i class="@Obj.Icon"></i><span>@Obj.MenuName</span></a>
+                                </li>
+                            }
+                            else
+                            {
+
+                                <li class="has_sub">
+                                    <a href="javascript:void(0);" class="waves-effect"><i class="@Obj.Icon"></i> <span> @Obj.MenuName </span> <span class="pull-right"><i class="mdi mdi-plus"></i></span></a>
+                                    <ul class="list-unstyled">
+                                        @foreach (var obj1 in userAccesChild1)
+                                        {
+                                            <li>@Html.ActionLink(obj1.MenuName, obj1.LinkAction, obj1.Controller)</li>
+                                        }
+                                    </ul>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
+                <div class="clearfix"></div>
+            </div> <!-- end sidebarinner -->
+        </div>
+        <!-- Left Sidebar End -->
+        @RenderBody()
+        <hr />
+        <footer class="footer">
+            <p>Created by <a href="#" class="text-dark" target="_blank">Twinscorp</a> © 2023</p>
+        </footer>
+    </div>
+
+    <!-- jQuery  -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/Assets/js/jquery.min.js"></script>
+    <script src="~/Assets/js/bootstrap.min.js"></script>
+    <script src="~/Assets/js/modernizr.min.js"></script>
+    <script src="~/Assets/js/detect.js"></script>
+    <script src="~/Assets/js/fastclick.js"></script>
+    <script src="~/Assets/js/jquery.slimscroll.js"></script>
+    <script src="~/Assets/js/jquery.blockUI.js"></script>
+    <script src="~/Assets/js/waves.js"></script>
+    <script src="~/Assets/js/wow.min.js"></script>
+    <script src="~/Assets/js/jquery.nicescroll.js"></script>
+    <script src="~/Assets/js/jquery.scrollTo.min.js"></script>
+
+    <script src="~/Assets/plugins/summernote/summernote.min.js"></script>
+
+    <script src="~/Assets/plugins/jquery-sparkline/jquery.sparkline.min.js"></script>
+
+    <!-- Datatables-->
+    <script src="~/Assets/plugins/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/Assets/plugins/datatables/dataTables.bootstrap.js"></script>
+    <script src="~/Assets/plugins/datatables/dataTables.buttons.min.js"></script>
+    <script src="~/Assets/plugins/datatables/buttons.bootstrap.min.js"></script>
+    <script src="~/Assets/plugins/datatables/jszip.min.js"></script>
+    <script src="~/Assets/plugins/datatables/pdfmake.min.js"></script>
+    <script src="~/Assets/plugins/datatables/vfs_fonts.js"></script>
+    <script src="~/Assets/plugins/datatables/buttons.html5.min.js"></script>
+    <script src="~/Assets/plugins/datatables/buttons.print.min.js"></script>
+    <script src="~/Assets/plugins/datatables/dataTables.fixedHeader.min.js"></script>
+    <script src="~/Assets/plugins/datatables/dataTables.keyTable.min.js"></script>
+    <script src="~/Assets/plugins/datatables/dataTables.responsive.min.js"></script>
+    <script src="~/Assets/plugins/datatables/responsive.bootstrap.min.js"></script>
+    <script src="~/Assets/plugins/datatables/dataTables.scroller.min.js"></script>
+
+    <!-- Datatable init js -->
+    <script src="~/Assets/pages/datatables.init.js"></script>
+
+    <script src="~/Assets/plugins/flatpickr/flatpickr.min.js"></script>
+    <script src="~/Assets/plugins/flatpickr/flatpickr-monthly.js"></script>
+
+    <script src="~/Assets/select2/dist/js/select2.full.min.js"></script>
+    <script src="~/Assets/select2/dist/js/select2.min.js"></script>
+
+
+    <script src="~/Assets/pages/dashborad.js"></script>
+
+    <script src="~/Assets/js/app.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $.post('/Users/GetPhoto',
+                function (data) {
+                    if (data.result != "0") {
+                        document.getElementById("photoProfil").src = data.imgSrc;
+                    }
+
+                }, 'json');
+        });
+
+        function Logout() {
+            $.post('@Url.Action("Logout", "Auth"),
+                function (data) {
+                    if (data.result == true) {
+                        window.location.href = "/Auth/Login";
+                    } else {
+                        window.location.href = "Home/Dashboard";
+                    }
+
+                }, 'json');
+        }
+
+        //window.onload = function () {
+        //    if (performance.navigation.type === 2) {
+        //        // Pengguna mencoba kembali ke halaman sebelumnya
+        //        window.location.href = "Auth/Login";
+        //    }
+        //}
+    </script>
+
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,162 @@
+@model TwinscorpEkspedisi.Models.ItemCategoryModels
+
+@{
+    ViewBag.Title = "Edit Item Category";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section styles{
+    @*<link href="~/Assets/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css" />*@
+    <link href="~/Assets/plugins/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css" />
+}
+
+<div id="wrapper">
+    <!-- Start right Content here -->
+    <div class="content-page">
+        <!-- Start content -->
+        <div class="content">
+            <div class="container">
+                <!-- Page-Title -->
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="page-header-title">
+                            <h4 class="pull-left page-title">@ViewBag.Title</h4>
+                            <ol class="breadcrumb pull-right">
+                                <li><a href="#">Twinscorp Ekspedisi</a></li>
+                                <li class="active">@ViewBag.Title</li>
+                            </ol>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form class="">
+                                        <div class="form-group">
+                                            <label>Category Name</label>
+                                            @Html.HiddenFor(m => m.CategoryId)
+                                            @Html.TextBoxFor(m => m.CategoryName, null, new { @class = "form-control select2" })
+
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Company</label>
+                                            @Html.DropDownListFor(m => m.CompanyId, (IEnumerable<SelectListItem>)ViewBag.CompanyList, new { @class = "form-control select2" })
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form action="">
+                                        <div class="form-group">
+                                            <div class="form-group">
+                                                <label>Item Description Type</label>
+                                                @Html.TextBoxFor(m => m.CategoryDesc, null, new { @class = "form-control" })
+                                            </div>
+                                            <div class="form-group">
+                                                <label> </label>
+                                                <div>
+                                                    @Html.CheckBoxFor(m => m.IsActive, new { style = "width: 17px; height: 17px;" })
+                                                    <label>Is Active</label>
+                                                </div>
+
+                                            </div>
+                                            <div class="form-group m-b-0">
+                                                <div class="text-right">
+                                                    <button type="submit" id="submitButton" class="btn btn-primary waves-effect waves-light" onclick="">
+                                                        <i class="fa fa-save"></i>&nbsp; Submit
+                                                    </button>
+                                                    <a href="@Url.Action("ItemCategory", "ItemCategory")" class="btn btn-dark waves-effect m-l-5"><i class="fa fa-mail-reply "></i>&nbsp; Back</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+
+    <!-- Sweet-Alert  -->
+    <script src="~/Assets/plugins/bootstrap-sweetalert/sweet-alert.min.js"></script>
+    <script src="~/Assets/pages/sweet-alert.init.js"></script>
+
+    <script src="~/Assets/plugins/select2/dist/js/select2.full.min.js"></script>
+    <script src="~/Assets/plugins/select2/dist/js/select2.min.js"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $(".select2").select2({ placeholder: "Please Select" });
+
+        });
+
+        function ClearCategoryCreate() {
+            $("#CategoryName").val("");
+            $("#CategoryDesc").val("");
+
+            $("#Company").val(null).trigger("change");
+            $("#IsActive").prop("checked", false);
+            $("#IsActive").val(false);
+        }
+
+        $('#submitButton').click(function (e) {
+            e.preventDefault();
+            if ($("#CategoryName").val() === "") {
+                swal("Warning", "Please fill in Category Name Field !", "warning");
+            }
+            else if ($("#CategoryDesc").val() === "") {
+                swal("Warning", "Please fill in Category Description Field !", "warning");
+            }
+            else if ($("#Company").val() === "") {
+                swal("Warning", "Please choose Company you desire !", "warning");
+            }
+            else {
+                var CategoryId = $("#CategoryId").val();
+                var CompanyId = $("#CompanyId").val();
+                var CategoryName = $("#CategoryName").val();
+                var CategoryDesc = $("#CategoryDesc").val();
+                var IsActive = $("#IsActive").prop("checked");
+
+                var param = {
+                    "CategoryId": CategoryId,
+                    "CompanyId": CompanyId,
+                    "CategoryName": CategoryName,
+                    "CategoryDesc": CategoryDesc,
+                    "IsActive": IsActive
+                };
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("EditItemCategory","ItemCategory")',
+                    data: param,
+                    dataType: 'json',
+                    success: function (data) {
+                        if (data.successinsert) {
+                            swal("Good job!", "Your data has been successfully updated.", "success");
+                            setTimeout(function () {
+                                window.location.href = '@Url.Action("ItemCategory", "ItemCategory")';
+                            }, 4000);
+
+                        } else {
+                            swal("Error", data.Remark, "error");
+                        }
+                    },
+                    error: function (error) {
+                        swal("Error", "An error occurred while saving the data.", "error");
+                    }
+                });
+            }
+        });
+
+    </script>
+}

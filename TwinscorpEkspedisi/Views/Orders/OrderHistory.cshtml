@@ -1,0 +1,84 @@
+@model IEnumerable<TwinscorpEkspedisi.Models.OrderHistoryModels>
+
+@{
+    ViewBag.Title = "Order History";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int rowNum = 1;
+}
+
+<div id="custom-width-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="custom-width-modalLabel" aria-hidden="true" style="display: none">
+    <div class="modal-dialog" style="width:55%">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                <h4 class="modal-title" id="custom-width-modalLabel">Detail History Order</h4>
+            </div>
+            <div class="modal-body">
+                    <table id="datatable" class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Remarks</th>
+                                <th>Order Date</th>
+                                <th>Created Date</th>
+                                <th>Delivery Status</th>
+                                <th>Updated By</th>
+                                <th>Status Doc.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    @rowNum
+                                </tr>
+                                <tr>
+                                    @item.Remarks 
+                                </tr>
+                                <tr>
+                                    @item.OrderDate 
+                                </tr>
+                                <tr>
+                                    @item.CreatedDate
+                                </tr>
+                                <tr>
+                                    @item.Duration 
+                                </tr>
+                                <tr>
+                                    @item.CreatedBy
+                                </tr>
+                                <tr>
+                                    @if (item.StatusCode.Trim() == "104")
+                                    {
+                                        <td><img src='~/Assets/images/round-grey.png' width='20' height='20' /></td>
+                                    }
+                                    else if (item.StatusCode.Trim() == "103")
+                                    {
+                                        <td><img src='~/Assets/images/round-yellow.png' width="20" height='20' /></td>
+                                    }
+                                    else if (item.StatusCode.Trim() == "101")
+                                    {
+                                        <td><img src='~/Assets/images/round-red.png' width='20' height='20' /></td>
+                                    }
+                                    else if (item.StatusCode.Trim() == "105")
+                                    {
+                                        <td><img src='~/Assets/images/round-green.png' width='20' height='20' /></td>
+                                    }
+                                    else
+                                    {
+                                        <td><img src='~/Assets/images/round-yellow.png' width='20' height='20' /></td>
+                                    }
+                                    @item.StatusName
+                                </tr>
+                                rowNum++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Close</button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+

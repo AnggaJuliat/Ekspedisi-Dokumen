@@ -1,0 +1,152 @@
+@model TwinscorpEkspedisi.Models.StatusModels
+
+@{
+    ViewBag.Title = "Add Status";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="wrapper">
+    <div class="content-page">
+        <div class="content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="page-header-title">
+                            <h4 class="pull-left page-title">@ViewBag.Title</h4>
+                            <ol class="breadcrumb pull-right">
+                                <li><a href="#">Twinscorp Ekspedisi</a></li>
+                                <li class="active">@ViewBag.Title</li>
+                            </ol>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-primary">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form class="">
+                                        <div class="form-group">
+                                            <label>Status Code</label>
+                                            @Html.TextBoxFor(m => m.Code, null, new { @class = "form-control", @onkeyup = "onlyNumber(this)", @maxlength = "3" })
+                                            @Html.ValidationMessageFor(model => model.Code, "", new { @class = "text-danger" })
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Status Name</label>
+                                            @Html.TextBoxFor(m => m.Status, null, new { @class = "form-control", @onkeyup = "removeTag(this)" })
+                                            @Html.ValidationMessageFor(model => model.Status, "", new { @class = "text-danger" })
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <div class="m-t-20">
+                                    <form action="">
+                                        <div class="form-group">
+                                            <div class="form-group">
+                                                <label>Description</label>
+                                                @Html.TextBoxFor(m => m.StatusDesc, null, new { @class = "form-control", @onkeyup = "removeTag(this)" })
+                                            </div>
+                                            <div class="form-group">
+                                                <label> </label>
+                                                <div>
+                                                    @Html.CheckBoxFor(m => m.IsActive, new { style = "width: 17px; height: 17px;" })
+                                                    <label>Is Active</label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group m-b-0">
+                                                <div class="text-right">
+                                                    <button type="submit" id="submitButton" class="btn btn-primary waves-effect waves-light" onclick="SaveStatus()">
+                                                        <i class="fa fa-save"></i>&nbsp; Submit
+                                                    </button>
+                                                    <a href="@Url.Action("Status", "Status")" class="btn btn-dark waves-effect m-l-5"><i class="fa fa-mail-reply "></i>&nbsp; Back</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+
+    <!-- Sweet-Alert  -->
+    <script src="~/Assets/plugins/bootstrap-sweetalert/sweet-alert.min.js"></script>
+    <script src="~/Assets/pages/sweet-alert.init.js"></script>
+
+    <script type="text/javascript">
+
+        function removeTag(input) {
+            var tag = /['<>{}*|&;.-/"]/gi;;
+            input.value = input.value.replace(tag, "");
+        }
+
+        function onlyNumber(input) {
+            var tag = /[^0-9]/g;
+            input.value = input.value.replace(tag, "");
+        }
+
+        $('#submitButton').click(function (e) {
+            e.preventDefault();
+            if ($("#Code").val() === "") {
+                swal("Warning", "Please fill in Status Code Field !", "warning");
+            }
+            else if ($("#Status").val() === "") {
+                swal("Warning", "Please fill in Status Name Field !", "warning");
+            }
+            else if ($("#StatusDesc").val() === "") {
+                swal("Warning", "Please choose Company you desire !", "warning");
+            }
+            else {
+                var Code = $("#Code").val();
+                var Status = $("#Status").val();
+                var StatusDesc = $("#StatusDesc").val();
+                var IsActive = $("#IsActive").val();
+
+                var param = {
+                    "Code": Code,
+                    "Status": Status,
+                    "StatusDesc": StatusDesc,
+                    "IsActive": IsActive
+                };
+             $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("CreateStatus","Status")',
+                    data: param,
+                    dataType: 'json',
+                    success: function (data) {
+                        if (data.successinsert) {
+                            swal("Good job!", "Success! Your data has been successfully saved.", "success");
+                            Clear();
+                            setTimeout(function () {
+                                window.location.href = '@Url.Action("Status", "Status")';
+                            }, 4000);
+                        } else {
+                            swal("Error", data.Remark, "error");
+                        }
+                    },
+                    error: function (error) {
+                        swal("Error", "An error occurred while saving the data.", "error");
+                    }
+                });
+            }
+        });
+
+        function Clear() {
+            $("#Code").val("");
+            $("#Status").val("");
+            $("#StatusDesc").val("");
+            $("#IsActive").prop("checked", false);
+            $("#IsActive").val(false);
+        }
+
+    </script>
+}
+
